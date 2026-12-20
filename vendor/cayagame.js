@@ -14,7 +14,7 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (window) {
   'use strict';
 
-  var VERSION = '1.0.2';
+  var VERSION = '1.0.3';
   var listeners = {};
   function on(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); return function () { off(ev, fn); }; }
   function off(ev, fn) { listeners[ev] = (listeners[ev] || []).filter(function (f) { return f !== fn; }); }
@@ -180,23 +180,53 @@
       case 'lang': applyLang(d); emit('lang', i18n.lang); break;
       case 'player': state.player = d; emit('player', d); break;
       case 'room.joined': setRoom(d); emit('room', rooms.info); break;
+      case 'room.sync': {
+        var prevHost = room.hostId;
+        setRoom(d);
+        emit('room-sync', rooms.info);
+        if (prevHost && d.hostId && prevHost !== d.hostId) emit('host', d.hostId);
+        break;
+      }
       case 'room.player': {
         var p = d.player; var idx = -1;
         room.players.forEach(function (x, i) { if (x.id === p.id) idx = i; });
         if (d.event === 'leave') { if (idx >= 0) room.players.splice(idx, 1); emit('player-leave', p); }
-        else if (idx >= 0) { room.players[idx] = Object.assign({}, room.players[idx], p); emit(d.event === 'join' || d.event === 'reconnect' ? 'player-join' : 'player-update', room.players[idx]); }
-        else { room.players.push(p); emit('player-join', p); }
+        else if (idx >= 0) {
+          room.players[idx] = Object.assign({}, room.players[idx], p);
+          emit(d.event === 'join' || d.event === 'reconnect' ? 'player-join' : 'player-update', room.players[idx]);
+          if (d.event === 'disconnect') emit('player-disconnect', room.players[idx]);
+          else if (d.event === 'reconnect') emit('player-reconnect', room.players[idx]);
+        } else {
+          room.players.push(p);
+          emit('player-join', p);
+          if (d.event === 'reconnect') emit('player-reconnect', p);
+        }
         break;
       }
       case 'room.host': room.hostId = d.hostId; emit('host', d.hostId); break;
       case 'room.state': if (d.value === null) delete room.state[d.key]; else room.state[d.key] = d.value; emit('state', { key: d.key, value: d.value, by: d.by }); break;
       case 'room.msg': emit('message', { from: d.from, data: d.data }); break;
       case 'room.chat': emit('chat', d); break;
-      case 'room.props': if (room.info) room.info = Object.assign({}, room.info, d.room); emit('props', d.room); break;
+      case 'room.props': {
+        var was = Boolean(room.info && room.info.started);
+        if (room.info) room.info = Object.assign({}, room.info, d.room);
+        emit('props', d.room);
+        // Oyun başladı (site penceresindeki Başlat ya da oyunun kendisi): 'start' bir kez.
+        if (d.room && d.room.started && !was) emit('start', d.room);
+        break;
+      }
       case 'room.closed': case 'room.kicked': case 'room.replaced':
         room.joined = false; room.info = null; room.players = []; room.state = {}; room.hostId = null;
         emit(ev === 'room.closed' ? 'room-closed' : ev === 'room.kicked' ? 'kicked' : 'room-closed', d); break;
-      case 'net': emit('net', d); break;
+      case 'net': {
+        if (d && d.rejoined && d.room) {
+          var prevH = room.hostId;
+          setRoom(d.room);
+          if (prevH && d.room.hostId && prevH !== d.room.hostId) emit('host', d.room.hostId);
+        }
+        emit('net', d);
+        break;
+      }
       case 'visibility': emit('visibility', d); emit(d.hidden ? 'pause' : 'resume', d); break;
       default: emit(ev, d);
     }
@@ -333,7 +363,7 @@
     create: function (opts) { return call('room.create', opts || {}).then(function (v) { setRoom(v); return rooms.info; }); },
     join: function (code, opts) { return call('room.join', Object.assign({ code: code }, opts || {})).then(function (v) { setRoom(v); return rooms.info; }); },
     quickJoin: function (opts) { return call('room.quick', opts || {}).then(function (v) { setRoom(v); return rooms.info; }); },
-    leave: function () { return call('room.leave', {}).then(function () { room.joined = false; room.info = null; room.players = []; room.state = {}; }); },
+    leave: function () { return call('room.leave', {}).then(function () { room.joined = false; room.info = null; room.players = []; room.state = {}; room.hostId = null; }); },
     /** Mesaj: to = 'others' (varsayılan) | 'all' | 'host' | oyuncu kimliği | kimlik dizisi */
     send: function (data, opts) { return call('room.send', { data: data, to: opts && opts.to }); },
     /** Paylaşılan durum. Host her anahtarı; oyuncu yalnız "players.<kendi kimliği>.*" anahtarlarını yazar. */
@@ -344,6 +374,8 @@
     kick: function (playerId) { return call('room.kick', { playerId: playerId }); },
     makeHost: function (playerId) { return call('room.host', { playerId: playerId }); },
     chat: function (text) { return call('room.chat', { text: text }); },
+    /** Oyuncuyu bildir (sitenin bildirim sistemi). note verilmezse site oyuncuya nedenini sorar. */
+    report: function (playerId, note) { return call('room.report', { playerId: playerId, note: note }); },
     openLobby: function () { return ui.lobby(); },
   };
 
@@ -505,7 +537,13 @@
         handleEvent('room.state', { key: a.key, value: a.value === undefined ? null : a.value, by: rooms.me }); devSend({ t: 'state', key: a.key, value: a.value === undefined ? null : a.value }); return Promise.resolve({ ok: true });
       }
       case 'room.chat': devSend({ t: 'chat', name: state.player.name || 'Ben', text: a.text }); handleEvent('room.chat', { from: rooms.me, name: state.player.name || 'Ben', text: a.text, at: Date.now() }); return Promise.resolve({ ok: true });
-      case 'room.props': case 'room.ready': case 'room.kick': case 'room.host': return Promise.resolve({ ok: true });
+      case 'room.props': {
+        // Yerel denemede de 'props' ve ilk başlatmada 'start' olayı gelsin.
+        if (room.info && a && 'started' in a) { var nr = Object.assign({}, room.info, { started: Boolean(a.started) }); setTimeout(function () { handleEvent('room.props', { room: nr }); }, 0); }
+        return Promise.resolve({ ok: true });
+      }
+      case 'room.ready': case 'room.kick': case 'room.host': return Promise.resolve({ ok: true });
+      case 'room.report': return Promise.resolve({ ok: true, local: true });
       case 'ready': return Promise.resolve(true);
       default: return Promise.reject(Object.assign(new Error('UNKNOWN'), { code: 'UNKNOWN' }));
     }

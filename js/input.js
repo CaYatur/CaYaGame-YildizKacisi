@@ -96,6 +96,7 @@
     },
     /** Menüde de basılan tuşları temizle (oyuna geçince eski basışlar tetiklemesin). */
     flush: function () { pressed = {}; touch.dx = touch.dy = 0; touch.dash = touch.bomb = touch.pause = false; },
+    reset: function () { keys = {}; pressed = {}; touch.id = null; touch.dx = touch.dy = 0; touch.boost = touch.dash = touch.bomb = touch.pause = false; },
     anyPad: function () { return pads().length > 0; },
     padMenu: function () {
       // menüde kol ile gezinme: yön ve A/B kenarları

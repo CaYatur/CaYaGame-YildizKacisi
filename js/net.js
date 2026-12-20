@@ -17,25 +17,33 @@
       get code() { return sdk.rooms.code; },
     };
     function call(name, a) { if (hooks[name]) try { hooks[name](a); } catch (e) { console.error(e); } }
+    function meId() { return sdk.rooms.me || r.me; }
     function info(id) {
       var p = r.players[id];
       if (!p) {
         var rp = sdk.rooms.players.filter(function (x) { return x.id === id; })[0] || {};
-        p = r.players[id] = { id: id, name: rp.name || '?', score: 0, alive: true, x: 300, y: 730, ship: 'serce', done: false, left: false, ready: false };
+        p = r.players[id] = { id: id, name: rp.name || '?', score: 0, alive: true, x: 300, y: 730, ship: 'serce', done: false, left: false, connected: rp.connected !== false, ready: false };
       }
       return p;
     }
     function syncRoster() {
+      r.me = meId();
       var ids = sdk.rooms.players.map(function (p) { return p.id; });
-      sdk.rooms.players.forEach(function (p) { var x = info(p.id); if (!x.named && p.name) x.name = p.name; x.left = false; });
-      Object.keys(r.players).forEach(function (id) { if (ids.indexOf(id) < 0) r.players[id].left = true; });
+      sdk.rooms.players.forEach(function (p) {
+        var x = info(p.id);
+        if (!x.named && p.name) x.name = p.name;
+        x.left = false;
+        x.connected = p.connected !== false;
+      });
+      Object.keys(r.players).forEach(function (id) { if (ids.indexOf(id) < 0) { r.players[id].left = true; r.players[id].connected = false; } });
     }
     function onMessage(m) {
       var d = m.data || {}, p;
+      r.me = meId();
       if (m.from === r.me) return;
       switch (d.t) {
         case 'hi': p = info(m.from); p.ship = d.ship || 'serce'; if (d.name) { p.name = String(d.name).slice(0, 24); p.named = true; } if (d.reply !== false) send({ t: 'hi', ship: r.myShip, name: r.myName, reply: false }); call('onLobby'); break;
-        case 'start': if (m.from !== sdk.rooms.hostId) return; begin(d.seed, d.round); break;
+        case 'start': if (m.from !== sdk.rooms.hostId) return; if (d.round && d.round <= r.round && r.phase !== 'lobby') return; begin(d.seed, d.round); break;
         case 'p': p = info(m.from); p.score = d.s | 0; p.alive = !!d.a; p.x = +d.x || 0; p.y = +d.y || 0; p.ship = d.sh || p.ship; call('onUpdate'); break;
         case 'end': p = info(m.from); p.score = d.s | 0; p.done = true; p.alive = false; checkDone(); call('onUpdate'); break;
         case 'lobby': if (m.from !== sdk.rooms.hostId) return; r.phase = 'lobby'; call('onLobby'); break;
@@ -45,34 +53,75 @@
     function begin(seed, round) {
       r.seed = seed; r.round = round || 0; r.phase = 'countdown'; r.endedAt = 0;
       syncRoster();
-      Object.keys(r.players).forEach(function (id) { var p = r.players[id]; p.score = 0; p.alive = true; p.done = p.left; });
+      Object.keys(r.players).forEach(function (id) { var p = r.players[id]; p.score = 0; p.alive = true; p.done = p.left || !p.connected; });
       call('onStart', { seed: seed });
     }
     function checkDone() {
       if (r.phase !== 'racing' && r.phase !== 'waiting') return;
-      var me = r.players[r.me];
+      var me = r.players[meId()];
       if (!me || !me.done) return;
-      var all = Object.keys(r.players).every(function (id) { var p = r.players[id]; return p.done || p.left; });
+      var all = Object.keys(r.players).every(function (id) { var p = r.players[id]; return p.done || p.left || !p.connected; });
       if (all) { r.phase = 'finished'; call('onEnd', ranking()); }
     }
     function ranking() {
+      var myId = meId();
       return Object.keys(r.players).map(function (id) { return r.players[id]; })
         .filter(function (p) { return !p.left || p.done; })
         .sort(function (a, b) { return b.score - a.score; })
-        .map(function (p, i) { return { id: p.id, name: p.name, score: p.score, rank: i + 1, me: p.id === r.me }; });
+        .map(function (p, i) { return { id: p.id, name: p.name, score: p.score, rank: i + 1, me: p.id === myId }; });
     }
 
+    r.report = function (playerId) {
+      if (!playerId || playerId === meId() || !sdk.rooms || typeof sdk.rooms.report !== 'function') return Promise.resolve(false);
+      try { return Promise.resolve(sdk.rooms.report(playerId)).catch(function () { return false; }); }
+      catch (e) { return Promise.resolve(false); }
+    };
+    r.resync = function () {
+      if (!sdk.rooms.inRoom) return;
+      syncRoster();
+      var st = sdk.rooms.state || {};
+      if (r.phase === 'lobby' && st.match && st.match.round > r.round) {
+        begin(st.match.seed, st.match.round);
+        return;
+      }
+      send({ t: 'hi', ship: r.myShip, name: r.myName, reply: false });
+      checkDone();
+      call('onLobby');
+      call('onUpdate');
+    };
     r.attach = function (myName, myShip) {
-      r.me = sdk.rooms.me; r.myName = myName; r.myShip = myShip;
+      r.me = meId(); r.myName = myName; r.myShip = myShip;
       if (r.offs.length) return;
       r.offs.push(sdk.on('message', onMessage));
-      r.offs.push(sdk.on('player-join', function () { syncRoster(); call('onLobby'); }));
-      r.offs.push(sdk.on('player-leave', function () { syncRoster(); checkDone(); call('onLobby'); }));
-      r.offs.push(sdk.on('host', function () { call('onLobby'); }));
+      r.offs.push(sdk.on('player-join', function () { syncRoster(); call('onLobby'); call('onUpdate'); }));
+      r.offs.push(sdk.on('player-update', function () { syncRoster(); checkDone(); call('onLobby'); call('onUpdate'); }));
+      r.offs.push(sdk.on('player-disconnect', function (p) { syncRoster(); checkDone(); call('onLobby'); call('onUpdate'); }));
+      r.offs.push(sdk.on('player-reconnect', function (p) {
+        syncRoster();
+        if (p && p.id !== meId()) call('onReconnect', (r.players[p.id] && r.players[p.id].name) || p.name || '?');
+        call('onLobby'); call('onUpdate');
+      }));
+      r.offs.push(sdk.on('player-leave', function (p) {
+        var name = (p && p.id && r.players[p.id] && r.players[p.id].name) || (p && p.name) || '?';
+        syncRoster(); checkDone();
+        call('onLeave', name);
+        call('onLobby'); call('onUpdate');
+      }));
+      r.offs.push(sdk.on('host', function (hostId) {
+        syncRoster();
+        if (hostId) {
+          var hp = r.players[hostId];
+          call('onHost', (hp && hp.name) || '?');
+        }
+        call('onLobby');
+      }));
+      r.offs.push(sdk.on('room-sync', function () { r.resync(); }));
+      r.offs.push(sdk.on('net', function (d) { if (d && d.rejoined) r.resync(); }));
+      r.offs.push(sdk.on('start', function () { if (sdk.rooms.isHost && r.phase === 'lobby') r.start(); }));
     };
     r.enterRoom = function (myName, myShip) {
       r.attach(myName, myShip);
-      r.me = sdk.rooms.me; r.phase = 'lobby'; r.players = {};
+      r.me = meId(); r.phase = 'lobby'; r.players = {};
       syncRoster();
       var me = info(r.me); if (myName) { me.name = myName; me.named = true; } me.ship = myShip;
       send({ t: 'hi', ship: myShip, name: myName });
@@ -82,6 +131,8 @@
       if (!sdk.rooms.isHost) return false;
       var s = seed !== undefined ? seed : Math.floor(Math.random() * 1e9);
       var round = r.round + 1;
+      if (sdk.rooms.setState) sdk.rooms.setState('match', { seed: s, round: round, at: Date.now() }).catch(function () {});
+      if (sdk.rooms.setProps) sdk.rooms.setProps({ started: true }).catch(function () {});
       send({ t: 'start', seed: s, round: round });
       begin(s, round);
       return true;
@@ -90,12 +141,12 @@
     r.tick = function (dt, w) {
       if (r.phase !== 'racing') return;
       r.sendT -= dt;
-      var me = info(r.me), p = w.players[0];
+      var me = info(meId()), p = w.players[0];
       me.score = w.score; me.alive = p.alive; me.x = p.x; me.y = p.y;
       if (r.sendT <= 0) { r.sendT = SEND_EVERY; send({ t: 'p', s: w.score, a: p.alive ? 1 : 0, x: Math.round(p.x), y: Math.round(p.y), sh: p.ship }); }
     };
     r.finish = function (score) {
-      var me = info(r.me); me.score = score; me.done = true; me.alive = false;
+      var me = info(meId()); me.score = score; me.done = true; me.alive = false;
       send({ t: 'end', s: score });
       r.phase = 'waiting'; r.endedAt = Date.now();
       checkDone();
@@ -111,9 +162,14 @@
       return sdk.rooms.leave().catch(function () {});
     };
     r.ghosts = function () {
-      return Object.keys(r.players).filter(function (id) { return id !== r.me && !r.players[id].left; }).map(function (id) { var p = r.players[id]; return { name: p.name, x: p.x, y: p.y, alive: p.alive && !p.done, ship: p.ship, score: p.score }; });
+      var myId = meId();
+      return Object.keys(r.players).filter(function (id) { return id !== myId && !r.players[id].left; }).map(function (id) { var p = r.players[id]; return { id: p.id, name: p.name, x: p.x, y: p.y, alive: p.alive && !p.done, connected: p.connected !== false, ship: p.ship, score: p.score }; });
     };
-    r.roster = function () { syncRoster(); return Object.keys(r.players).map(function (id) { var p = r.players[id]; return { id: id, name: p.name, ship: p.ship, host: id === sdk.rooms.hostId, me: id === r.me, left: p.left, score: p.score, done: p.done, alive: p.alive }; }).filter(function (p) { return !p.left; }); };
+    r.roster = function () {
+      syncRoster();
+      var myId = meId();
+      return Object.keys(r.players).map(function (id) { var p = r.players[id]; return { id: id, name: p.name, ship: p.ship, host: id === sdk.rooms.hostId, me: id === myId, left: p.left, connected: p.connected !== false, score: p.score, done: p.done, alive: p.alive }; }).filter(function (p) { return !p.left; });
+    };
     r.ranking = ranking;
     return r;
   }

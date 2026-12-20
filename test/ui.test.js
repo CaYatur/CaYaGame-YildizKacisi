@@ -203,6 +203,33 @@ test('ayarlar: ilerlemeyi sıfırlama iki basış ister', () => {
   void before;
 });
 
+test('çevrimiçi oda: Bildir düğmesi yalnız diğer oyuncular için görünür ve rooms.report çağırır', async (t) => {
+  globalThis.sessionStorage = memStorage();
+  const B = loadSdkInstance('vendor/cayagame.js');
+  await B.init();
+  t.after(async () => { await B.rooms.leave().catch(() => {}); await SDK.rooms.leave().catch(() => {}); });
+  YK.App.show('online');
+  findBtn('Create a private room').click();
+  for (let i = 0; i < 30 && !SDK.rooms.inRoom; i++) await wait(30);
+  await B.rooms.join('LOCAL');
+  await wait(400);
+  const rb = YK.Net.createRace(B, {});
+  rb.enterRoom('Bora', 'turna');
+  await wait(300);
+
+  const repBtns = buttons().filter((b) => b.className.includes('report-btn'));
+  assert.equal(repBtns.length, 1, 'yalnız diğer oyuncu için Bildir düğmesi');
+  const calls = [];
+  const orig = SDK.rooms.report;
+  SDK.rooms.report = (id, note) => { calls.push({ id, note }); return Promise.resolve({ ok: true }); };
+  repBtns[0].click();
+  await wait(20);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].id, B.rooms.me);
+  assert.equal(calls[0].note, undefined);
+  SDK.rooms.report = orig;
+});
+
 test('konsolda hata yok', () => {
   assert.deepEqual(errors, []);
 });

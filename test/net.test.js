@@ -88,3 +88,47 @@ test('yarış: rakip odadan çıkınca bekleme biter', async (t) => {
   assert.equal(end[0].name, 'Ayşe');
   await ra.leave();
 });
+
+test('SDK 1.0.3: report, room-sync, bağlantı kopması ve host devri', async (t) => {
+  const { A, B } = await twoPlayers();
+  t.after(async () => { await A.rooms.leave(); await B.rooms.leave(); });
+  assert.equal(A.version, '1.0.3');
+  assert.equal(typeof A.rooms.report, 'function');
+  await A.rooms.join('T3'); await wait(50); await B.rooms.join('T3'); await wait(400);
+  const eventsB = [];
+  const ra = Net.createRace(A, {});
+  const rb = Net.createRace(B, {
+    onHost: (n) => eventsB.push('host:' + n),
+    onLeave: (n) => eventsB.push('leave:' + n),
+    onReconnect: (n) => eventsB.push('reconn:' + n),
+  });
+  ra.enterRoom('Ayşe', 'serce'); rb.enterRoom('Bora', 'turna');
+  await wait(250);
+
+  // Bildir: note olmadan gider, kendini bildirmez, hata yutar
+  const orig = A.rooms.report;
+  const calls = [];
+  A.rooms.report = (id, note) => { calls.push({ id, note }); return Promise.reject(new Error('CANCELLED')); };
+  await ra.report(B.rooms.me);
+  assert.deepEqual(calls, [{ id: B.rooms.me, note: undefined }]);
+  assert.equal(await ra.report(A.rooms.me), false);
+  A.rooms.report = orig;
+
+  // player-disconnect ve player-reconnect olayları roster durumunu günceller
+  B._internal.handleEvent('room.player', { event: 'disconnect', player: { id: A.rooms.me, name: 'Ayşe', connected: false } });
+  assert.equal(rb.roster().find((p) => p.id === A.rooms.me).connected, false);
+  B._internal.handleEvent('room.player', { event: 'reconnect', player: { id: A.rooms.me, name: 'Ayşe', connected: true } });
+  assert.equal(rb.roster().find((p) => p.id === A.rooms.me).connected, true);
+  assert.ok(eventsB.some((e) => e.startsWith('reconn:')));
+
+  // room-sync / net rejoin misafiri kilitlemez
+  B._internal.handleEvent('net', { rejoined: true, room: B.rooms.info });
+  assert.equal(rb.me, B.rooms.me);
+
+  // Host ayrılınca host devri olur
+  await ra.leave();
+  await wait(300);
+  assert.equal(rb.isHost, true);
+  assert.ok(eventsB.some((e) => e.startsWith('leave:')));
+  await rb.leave();
+});

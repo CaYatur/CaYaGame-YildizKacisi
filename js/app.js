@@ -266,10 +266,13 @@
   function ensureRace() {
     if (app.race) return app.race;
     app.race = YK.Net.createRace(SDK, {
-      onLobby: function () { if (app.screen === 'online') show('online'); },
+      onLobby: function () { if (app.screen === 'online' || app.screen === 'results') show(app.screen); },
       onStart: function (d) { startRun({ mode: 'race', seed: d.seed }); },
       onUpdate: function () { updateRaceBar(); },
       onEnd: function (ranking) { raceEnded(ranking); },
+      onLeave: function (name) { toast(t('online.playerLeft', { name: name })); },
+      onReconnect: function (name) { toast(t('online.reconnected', { name: name })); },
+      onHost: function (name) { toast(t('online.hostChanged', { name: name })); },
     });
     return app.race;
   }
@@ -303,16 +306,19 @@
       ]);
     }
     var roster = r.roster();
+    var activeCount = roster.filter(function (p) { return p.connected; }).length;
     return h('div', { class: 'panel' }, [
       topbar(t('online.room'), false),
       h('div', { class: 'roomcode' }, [h('small', { text: t('online.code') }), h('b', { text: SDK.rooms.code || '—' })]),
       h('ul', { class: 'roster' }, roster.map(function (p) {
-        return h('li', { class: p.me ? 'me' : '' }, [h('span', { class: 'dot', style: '--c:' + D.SHIPS[p.ship].color }), h('b', { text: p.name }), h('small', { class: 'muted', text: t('ship.' + p.ship + '.name') + (p.host ? ' · ' + t('online.host') : '') })]);
+        var meta = t('ship.' + p.ship + '.name') + (p.host ? ' · ' + t('online.host') : '') + (!p.connected ? ' · ' + t('online.disconnected') : '');
+        var rep = !p.me ? btn(t('online.report'), function () { r.report(p.id); }, 'report-btn', { 'aria-label': t('online.reportAria', { name: p.name }), 'data-report-id': p.id }) : null;
+        return h('li', { class: (p.me ? 'me' : '') + (!p.connected ? ' off' : '') }, [h('span', { class: 'dot', style: '--c:' + D.SHIPS[p.ship].color }), h('b', { text: p.name }), h('small', { class: 'muted', text: meta }), rep]);
       })),
-      h('p', { class: 'muted small', text: roster.length < 2 ? t('online.waiting') : t('online.ready', { n: roster.length }) }),
+      h('p', { class: 'muted small', text: activeCount < 2 ? t('online.waiting') : t('online.ready', { n: activeCount }) }),
       h('div', { class: 'row center' }, [
         btn(t('online.leave'), function () { r.leave().then(function () { show('online'); }); }, 'ghost'),
-        r.isHost ? btn(t('online.start'), function () { if (!r.start()) toast(t('online.notHost')); }, 'primary', { disabled: roster.length < 2 ? true : null, 'data-focus': '1' }) : h('span', { class: 'tag', text: t('online.waitHost') }),
+        r.isHost ? btn(t('online.start'), function () { if (!r.start()) toast(t('online.notHost')); }, 'primary', { disabled: activeCount < 2 ? true : null, 'data-focus': '1' }) : h('span', { class: 'tag', text: t('online.waitHost') }),
       ]),
     ]);
   };
@@ -322,7 +328,10 @@
     var me = app.world;
     var list = app.race.ghosts().concat([{ name: t('online.you'), score: me.score, me: true, alive: me.players[0].alive }]).sort(function (a, b) { return b.score - a.score; });
     bar.innerHTML = '';
-    list.forEach(function (p, i) { bar.appendChild(h('div', { class: (p.me ? 'me ' : '') + (p.alive === false ? 'out' : '') }, [h('span', { text: (i + 1) + '. ' + p.name }), h('b', { text: num(p.score) })])); });
+    list.forEach(function (p, i) {
+      var rep = !p.me && p.id ? btn(t('online.report'), function () { app.race.report(p.id); }, 'report-btn', { 'aria-label': t('online.reportAria', { name: p.name }), 'data-report-id': p.id }) : null;
+      bar.appendChild(h('div', { class: (p.me ? 'me ' : '') + (p.alive === false ? 'out' : '') }, [h('span', { text: (i + 1) + '. ' + p.name + (p.connected === false ? ' (' + t('online.disconnected') + ')' : '') }), h('b', { text: num(p.score) }), rep]));
+    });
     bar.classList.add('show');
   }
   function raceEnded(ranking) {
@@ -648,11 +657,27 @@
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('pointerdown', function () { YK.Audio.unlock(); }, { once: true });
     document.addEventListener('keydown', function () { YK.Audio.unlock(); }, { once: true });
-    SDK.on('pause', function () { pause(); YK.Audio.suspend(); });
-    SDK.on('resume', function () { if (!app.paused) YK.Audio.resume(); });
+    root.addEventListener('blur', function () { YK.Input.reset(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { YK.Input.reset(); YK.Audio.suspend(); return; }
+      if (!app.paused) YK.Audio.resume();
+      if (app.race && SDK.rooms.inRoom) { app.race.resync(); updateRaceBar(); }
+    });
+    SDK.on('pause', function () { YK.Input.reset(); pause(); YK.Audio.suspend(); });
+    SDK.on('resume', function () { if (!app.paused) YK.Audio.resume(); if (app.race && SDK.rooms.inRoom) { app.race.resync(); updateRaceBar(); } });
     SDK.on('lang', function () { YK.Render.setOptions({ t: t }); SDK.i18n.apply(); if (app.screen !== 'play') show(app.screen); document.title = t('game.title'); });
     SDK.on('room', function () { if (app.screen === 'online' || app.screen === 'multi' || app.screen === 'title') enterRoom(); });
-    SDK.on('room-closed', function () { if (app.race) { app.race.phase = 'idle'; } if (app.screen === 'online') show('online'); });
+    var onRoomClosed = function () {
+      var wasRace = !!(app.world && app.world.mode === 'race');
+      if (app.race) { app.race.phase = 'idle'; }
+      if (wasRace || app.screen === 'online') {
+        toast(t('online.closed'));
+        if (wasRace) { app.world = null; app.run = null; $('#racebar').classList.remove('show'); }
+        show('online');
+      }
+    };
+    SDK.on('room-closed', onRoomClosed);
+    SDK.on('kicked', onRoomClosed);
     if (root.matchMedia) { var mq = root.matchMedia('(prefers-reduced-motion: reduce)'); if (mq.addEventListener) mq.addEventListener('change', applySettings); }
 
     SDK.init().then(function () {
