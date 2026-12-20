@@ -1,3 +1,5 @@
+Player guide: [ABOUT.en.md](ABOUT.en.md) · [ABOUT.tr.md](ABOUT.tr.md)
+
 # Star Escape
 
 A star is collapsing behind you and its wave climbs a little higher every second. **Star Escape** is a vertical-scrolling space shooter that runs in the browser: slip through enemy fleets, minefields and giant guardians, grow your multiplier by grazing bullets, and get away before the wave catches you.

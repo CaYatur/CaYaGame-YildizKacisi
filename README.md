@@ -8,4 +8,7 @@ A space shooter for the browser where you outrun the wave of a collapsing star. 
 - [Türkçe](README.tr.md)
 - [English](README.en.md)
 
+Oyuncu tanıtımı: [ABOUT.tr.md](ABOUT.tr.md) · [ABOUT.en.md](ABOUT.en.md)  
+Player guide: [ABOUT.en.md](ABOUT.en.md) · [ABOUT.tr.md](ABOUT.tr.md)
+
 MIT © 2026 Çağan Turgut (CaYaDev)
