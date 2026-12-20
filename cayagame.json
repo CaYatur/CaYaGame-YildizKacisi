@@ -1,0 +1,383 @@
+{
+  "$schema": "https://game.cayadev.com/schema/cayagame-1.json",
+  "format": 1,
+  "id": "yildiz-kacisi",
+  "version": "1.0.0",
+  "name": {
+    "tr": "Yıldız Kaçışı",
+    "en": "Star Escape"
+  },
+  "summary": {
+    "tr": "Çöken bir yıldızın dalgasından kaç: 25 seviyelik kampanya, 5 boss, sonsuz ve günlük kip, aynı cihazda ortak oyun ve çevrimiçi yarış.",
+    "en": "Outrun the wave of a collapsing star: a 25-level campaign, 5 bosses, endless and daily modes, same-device co-op and online races."
+  },
+  "descriptionFiles": {
+    "tr": "README.tr.md",
+    "en": "README.en.md"
+  },
+  "genre": "Arcade",
+  "tags": [
+    "uzay",
+    "nişancı",
+    "arcade",
+    "aksiyon",
+    "iki kişilik",
+    "çevrimiçi"
+  ],
+  "languages": {
+    "default": "tr",
+    "supported": [
+      "tr",
+      "en"
+    ],
+    "files": "locales/{lang}.json"
+  },
+  "root": ".",
+  "entry": "index.html",
+  "multiplayer": {
+    "mode": "optional",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "publicRooms": true,
+    "privateRooms": true,
+    "quickJoin": true,
+    "lobby": "hub",
+    "chat": true,
+    "spectators": false,
+    "lateJoin": false,
+    "modes": [
+      {
+        "id": "race",
+        "name": {
+          "tr": "Yarış",
+          "en": "Race"
+        },
+        "maxPlayers": 4
+      }
+    ]
+  },
+  "identity": {
+    "nameField": true,
+    "avatarField": false,
+    "lockNameWhenSignedIn": true
+  },
+  "leaderboards": [
+    {
+      "id": "endless",
+      "name": {
+        "tr": "Sonsuz",
+        "en": "Endless"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 100000000
+    },
+    {
+      "id": "daily",
+      "name": {
+        "tr": "Günlük",
+        "en": "Daily"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 100000000
+    },
+    {
+      "id": "bossrush",
+      "name": {
+        "tr": "Boss koşusu",
+        "en": "Boss rush"
+      },
+      "order": "asc",
+      "format": "time",
+      "min": 30000,
+      "max": 7200000
+    },
+    {
+      "id": "stars",
+      "name": {
+        "tr": "Kampanya yıldızları",
+        "en": "Campaign stars"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 75
+    },
+    {
+      "id": "race-wins",
+      "name": {
+        "tr": "Yarış galibiyeti",
+        "en": "Race wins"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 1000000
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first-flight",
+      "name": {
+        "tr": "İlk uçuş",
+        "en": "First flight"
+      },
+      "description": {
+        "tr": "Bir kampanya seviyesini bitir.",
+        "en": "Finish a campaign level."
+      },
+      "hidden": false
+    },
+    {
+      "id": "first-boss",
+      "name": {
+        "tr": "Dev avcısı",
+        "en": "Giant hunter"
+      },
+      "description": {
+        "tr": "Bir boss yen.",
+        "en": "Defeat a boss."
+      },
+      "hidden": false
+    },
+    {
+      "id": "all-bosses",
+      "name": {
+        "tr": "Beş muhafız",
+        "en": "Five guardians"
+      },
+      "description": {
+        "tr": "Beş boss'un hepsini yen.",
+        "en": "Defeat all five bosses."
+      },
+      "hidden": false
+    },
+    {
+      "id": "campaign",
+      "name": {
+        "tr": "Kaçış tamam",
+        "en": "Escaped"
+      },
+      "description": {
+        "tr": "Kampanyayı bitir.",
+        "en": "Finish the campaign."
+      },
+      "hidden": false
+    },
+    {
+      "id": "all-stars",
+      "name": {
+        "tr": "Yıldız koleksiyoncusu",
+        "en": "Star collector"
+      },
+      "description": {
+        "tr": "Kampanyadaki 75 yıldızın hepsini topla.",
+        "en": "Collect all 75 campaign stars."
+      },
+      "hidden": true
+    },
+    {
+      "id": "flawless",
+      "name": {
+        "tr": "Kusursuz",
+        "en": "Flawless"
+      },
+      "description": {
+        "tr": "Gövdeye hiç hasar almadan bir seviye bitir.",
+        "en": "Finish a level without hull damage."
+      },
+      "hidden": false
+    },
+    {
+      "id": "grazer",
+      "name": {
+        "tr": "Sıyırma ustası",
+        "en": "Graze master"
+      },
+      "description": {
+        "tr": "Tek oyunda 200 mermiyi sıyır.",
+        "en": "Graze 200 bullets in one run."
+      },
+      "hidden": false
+    },
+    {
+      "id": "duster",
+      "name": {
+        "tr": "Toz baronu",
+        "en": "Dust baron"
+      },
+      "description": {
+        "tr": "Toplam 10.000 yıldız tozu topla.",
+        "en": "Collect 10,000 stardust in total."
+      },
+      "hidden": false
+    },
+    {
+      "id": "maxed",
+      "name": {
+        "tr": "Tam donanım",
+        "en": "Fully kitted"
+      },
+      "description": {
+        "tr": "Bir yükseltmeyi en üst düzeye çıkar.",
+        "en": "Max out an upgrade."
+      },
+      "hidden": false
+    },
+    {
+      "id": "fleet",
+      "name": {
+        "tr": "Filo",
+        "en": "Fleet"
+      },
+      "description": {
+        "tr": "Üç geminin hepsine sahip ol.",
+        "en": "Own all three ships."
+      },
+      "hidden": false
+    },
+    {
+      "id": "endless-5",
+      "name": {
+        "tr": "Dayanıklı",
+        "en": "Enduring"
+      },
+      "description": {
+        "tr": "Sonsuz kaçışta 5 dakika hayatta kal.",
+        "en": "Survive 5 minutes in an endless run."
+      },
+      "hidden": false
+    },
+    {
+      "id": "endless-100k",
+      "name": {
+        "tr": "Yüz bin",
+        "en": "Hundred grand"
+      },
+      "description": {
+        "tr": "Sonsuz kaçışta 100.000 puana ulaş.",
+        "en": "Score 100,000 in an endless run."
+      },
+      "hidden": false
+    },
+    {
+      "id": "daily",
+      "name": {
+        "tr": "Günün pilotu",
+        "en": "Pilot of the day"
+      },
+      "description": {
+        "tr": "Bir günlük görevi uç.",
+        "en": "Fly a daily challenge."
+      },
+      "hidden": false
+    },
+    {
+      "id": "race-win",
+      "name": {
+        "tr": "Birinci",
+        "en": "First place"
+      },
+      "description": {
+        "tr": "Çevrimiçi bir yarış kazan.",
+        "en": "Win an online race."
+      },
+      "hidden": false
+    },
+    {
+      "id": "crew",
+      "name": {
+        "tr": "Ekip işi",
+        "en": "Teamwork"
+      },
+      "description": {
+        "tr": "Aynı cihazda iki kişi bir seviye bitirin.",
+        "en": "Finish a level with two players on one device."
+      },
+      "hidden": false
+    },
+    {
+      "id": "no-bomb-boss",
+      "name": {
+        "tr": "Çıplak elle",
+        "en": "Bare hands"
+      },
+      "description": {
+        "tr": "Hiç bomba kullanmadan bir boss yen.",
+        "en": "Defeat a boss without using a bomb."
+      },
+      "hidden": true
+    },
+    {
+      "id": "chain-8",
+      "name": {
+        "tr": "Zincir",
+        "en": "Chain reaction"
+      },
+      "description": {
+        "tr": "x8 çarpana ulaş.",
+        "en": "Reach the x8 multiplier."
+      },
+      "hidden": false
+    },
+    {
+      "id": "bossrush",
+      "name": {
+        "tr": "Maraton",
+        "en": "Marathon"
+      },
+      "description": {
+        "tr": "Boss koşusunu bitir.",
+        "en": "Finish the boss rush."
+      },
+      "hidden": false
+    }
+  ],
+  "cloudSave": true,
+  "media": {
+    "icon": "assets/img/icon-512.png",
+    "cover": "assets/img/cover.png",
+    "accent": "#ec4899"
+  },
+  "display": {
+    "orientation": "any",
+    "background": "#0a0d14"
+  },
+  "input": [
+    "keyboard",
+    "mouse",
+    "touch",
+    "gamepad"
+  ],
+  "permissions": [
+    "fullscreen",
+    "gamepad"
+  ],
+  "ageRating": "7+",
+  "credits": [
+    {
+      "name": "Çağan Turgut (CaYaDev)",
+      "role": {
+        "tr": "Yapım",
+        "en": "Made by"
+      }
+    },
+    {
+      "name": "Geist yazı tipi: Vercel ve basement.studio (SIL OFL 1.1)",
+      "role": {
+        "tr": "Yazı tipi",
+        "en": "Typeface"
+      },
+      "url": "https://vercel.com/font"
+    }
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/CaYatur/CaYaGame-YildizKacisi",
+  "releaseNotes": {
+    "tr": "İlk sürüm: 25 seviyelik kampanya, 5 boss, 3 gemi ve 8 yükseltme, sonsuz, günlük ve boss koşusu kipleri, aynı cihazda 2 kişilik ortak oyun ve 4 kişiye kadar çevrimiçi yarış.",
+    "en": "First release: a 25-level campaign, 5 bosses, 3 ships and 8 upgrades, endless, daily and boss rush modes, 2-player same-device co-op and online races for up to 4."
+  }
+}

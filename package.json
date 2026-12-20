@@ -1,0 +1,12 @@
+{
+  "name": "cayagame-yildiz-kacisi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yıldız Kaçışı / Star Escape: game.cayadev.com için uzay kaçış oyunu",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "art": "python3 tools/make-art.py"
+  },
+  "engines": { "node": ">=22" }
+}

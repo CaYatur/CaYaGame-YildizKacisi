@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0d14">
+<title>Yıldız Kaçışı</title>
+<link rel="icon" type="image/png" href="assets/img/icon-64.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Yıldız Kaçışı"></canvas>
+  <div id="racebar" class="racebar" aria-live="polite"></div>
+  <div id="touch" class="touch" aria-hidden="true">
+    <button id="t-pause" class="tbtn pause" type="button" aria-label="II">II</button>
+    <button id="t-bomb" class="tbtn bomb" type="button" data-i18n="touch.bomb">Bomba</button>
+    <button id="t-dash" class="tbtn dash" type="button" data-i18n="touch.dash">Atıl</button>
+    <button id="t-boost" class="tbtn boost" type="button" data-i18n="touch.boost">Takviye</button>
+  </div>
+  <div id="ui" class="ui"><div class="boot"><div class="logo-mark"></div><p>Yıldız Kaçışı</p></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="js/boot.js"></script>
+</body>
+</html>

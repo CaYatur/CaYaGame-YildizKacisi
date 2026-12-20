@@ -1,0 +1,468 @@
+{
+ "game": {
+  "title": "Yıldız Kaçışı",
+  "tagline": "Çöken bir yıldızın dalgası peşinde. Hızlan, sıyır, kaç."
+ },
+ "ui": {
+  "back": "Geri",
+  "dust": "Yıldız tozu",
+  "pilot": "Pilot: {name}",
+  "guest": "Misafir pilot",
+  "signIn": "Giriş yap",
+  "loading": "Yükleniyor…",
+  "pilotFallback": "Pilot"
+ },
+ "menu": {
+  "campaign": "Kampanya",
+  "campaignSub": "{stars}/{max} yıldız",
+  "endless": "Sonsuz kaçış",
+  "endlessSub": "Dalga hiç durmaz",
+  "best": "En iyi: {score}",
+  "daily": "Günlük görev",
+  "dailySub": "Bugünün kuralları, tek tohum",
+  "bossrush": "Boss koşusu",
+  "bossrushSub": "Beş boss art arda, süreye karşı",
+  "bestTime": "En iyi süre: {time}",
+  "bossrushLocked": "Önce kampanyada bir boss yen",
+  "multi": "Çok oyunculu",
+  "multiSub": "Aynı cihazda ortak ya da çevrimiçi yarış",
+  "hangar": "Hangar",
+  "hangarSub": "Gemiler ve yükseltmeler",
+  "howto": "Nasıl oynanır",
+  "boards": "Skor tabloları",
+  "achievements": "Başarımlar",
+  "settings": "Ayarlar",
+  "race": "Çevrimiçi yarış"
+ },
+ "campaign": {
+  "levelAria": "Seviye {id}"
+ },
+ "sector": {
+  "0": {
+   "name": "Kızıl Bulutsu",
+   "desc": "Dalganın ilk izleri. Dronlar ve göktaşları arasında kaçmayı öğren."
+  },
+  "1": {
+   "name": "Buz Kuşağı",
+   "desc": "Mayın döşeyen gemiler ve bölünen kristallerle dolu soğuk bir kuşak."
+  },
+  "2": {
+   "name": "Yarık",
+   "desc": "Uzayın yırtıldığı yer: çekim kuyuları, mızrakçılar ve kalkanlı muhafızlar."
+  },
+  "3": {
+   "name": "İkiz Aylar",
+   "desc": "İki ayın çekimi altında nişancılar pusuda bekliyor."
+  },
+  "4": {
+   "name": "Çöken Yıldız",
+   "desc": "Kaçışın son durağı. Her şey bir arada ve dalga en hızlısında."
+  }
+ },
+ "level": {
+  "title": "Seviye {id}",
+  "desc": "{dist} birimlik yolu dalgaya yakalanmadan geç.",
+  "stars": "Yıldız",
+  "best": "En iyi",
+  "target": "Hedef",
+  "goal1": "Seviyeyi bitir",
+  "goal2": "{score} puana ulaş",
+  "goal3": "Gövdeye hasar almadan bitir (kalkan sayılmaz)",
+  "ship": "Gemi: {ship}",
+  "coop": "İkinci oyuncu aynı cihazda katılsın",
+  "p2ship": "2. oyuncunun gemisi",
+  "start": "Kalkış"
+ },
+ "boss": {
+  "gozcu": {
+   "name": "Gözcü",
+   "desc": "Altı düğümlü bir halka. Sarmal atışlarının arasındaki boşluğu kolla."
+  },
+  "kovan": {
+   "name": "Kovan Ana",
+   "desc": "Sürekli dron doğurur ve dönen bir ışınla alanı tarar."
+  },
+  "kurt": {
+   "name": "Yarık Kurdu",
+   "desc": "Gövde parçalarını tek tek sök; başsız kalınca öfkelenir."
+  },
+  "ay": {
+   "name": "İkiz Aylar",
+   "desc": "İki ay birbirini korur. Birini indirince diğeri hızlanır."
+  },
+  "bekci": {
+   "name": "Çöken Yıldız Bekçisi",
+   "desc": "Üç evreli son muhafız: dönen ışınlar, mermi perdeleri ve çekim."
+  }
+ },
+ "ship": {
+  "serce": {
+   "name": "Serçe",
+   "desc": "Dengeli ve çevik. Yelpaze atışı düzey arttıkça genişler."
+  },
+  "kartal": {
+   "name": "Kartal",
+   "desc": "Ağır zırhlı. Delici mızrak atışı kalkanları da geçer."
+  },
+  "turna": {
+   "name": "Turna",
+   "desc": "En hızlısı. İğne atışına güdümlü füzeler eşlik eder."
+  }
+ },
+ "hangar": {
+  "selected": "Seçili",
+  "select": "Seç",
+  "lockedUntil": "{sector} sektörüne ulaşınca açılır",
+  "buy": "✦ {cost} ile al",
+  "noDust": "Yeterli yıldız tozu yok",
+  "stat": {
+   "hull": "Gövde",
+   "shield": "Kalkan",
+   "speed": "Hız",
+   "energy": "Enerji"
+  },
+  "upgrades": "Yükseltmeler (bütün gemilere işler)",
+  "max": "En üst düzey"
+ },
+ "upgrade": {
+  "hull": {
+   "name": "Gövde zırhı",
+   "desc": "Her düzey +%12 gövde"
+  },
+  "shield": {
+   "name": "Kalkan üreteci",
+   "desc": "Her düzey +%14 kalkan"
+  },
+  "engine": {
+   "name": "Motor",
+   "desc": "Daha hızlı uçuş, daha kısa atılma bekleme süresi"
+  },
+  "power": {
+   "name": "Silah gücü",
+   "desc": "Her düzey +%10 hasar"
+  },
+  "rate": {
+   "name": "Atış hızı",
+   "desc": "Her düzey +%8 atış hızı"
+  },
+  "magnet": {
+   "name": "Toz mıknatısı",
+   "desc": "Yıldız tozunu daha uzaktan çeker"
+  },
+  "bomb": {
+   "name": "Bomba yuvası",
+   "desc": "Bir bomba daha taşı ve daha çok bombayla başla"
+  },
+  "energy": {
+   "name": "Enerji hücresi",
+   "desc": "Daha çok enerji ve daha hızlı dolum"
+  }
+ },
+ "daily": {
+  "intro": "Herkes bugün aynı tohumla ve aynı iki kuralla uçar. Gece yarısı (UTC) yenilenir.",
+  "date": "Gün: {date}",
+  "start": "Bugünün görevine çık"
+ },
+ "mutator": {
+  "glass": {
+   "name": "Cam gövde",
+   "desc": "Gövden yarı yarıya ama puanlar 1,5 kat."
+  },
+  "swarm": {
+   "name": "Sürü",
+   "desc": "Düşmanlar %40 daha sık gelir."
+  },
+  "rich": {
+   "name": "Toz yağmuru",
+   "desc": "Yıldız tozu iki kat düşer."
+  },
+  "fast": {
+   "name": "Akıntı",
+   "desc": "Her şey %30 daha hızlı akar."
+  },
+  "heavy": {
+   "name": "Ağır zırh",
+   "desc": "Düşmanlar %30 daha dayanıklı."
+  },
+  "nopower": {
+   "name": "Sabit silah",
+   "desc": "Silah güçlendiricisi yok ama 3. düzeyden başlarsın."
+  },
+  "bullethell": {
+   "name": "Mermi fırtınası",
+   "desc": "Daha çok ve daha hızlı mermi; sıyırma iki kat çarpan verir."
+  },
+  "tide": {
+   "name": "Kabaran dalga",
+   "desc": "Çöküş dalgası %60 daha hızlı yükselir."
+  }
+ },
+ "multi": {
+  "coop": "Aynı cihazda ortak oyun",
+  "coopSub": "İki gemi, tek ekran, ortak skor",
+  "online": "Çevrimiçi yarış",
+  "onlineSub": "2-4 pilot, aynı tohum, 3 dakika"
+ },
+ "coop": {
+  "intro": "İkiniz de aynı dalgadan kaçarsınız. Biri düşerse 8 saniye sonra geri gelir; ikiniz de düşerseniz oyun biter. Oyun kolu takılıysa her kol bir oyuncuya bağlanır.",
+  "p1": "1. oyuncu",
+  "p1keys": "WASD hareket · Sol Shift takviye · Boşluk atılma · Q bomba",
+  "p2": "2. oyuncu",
+  "p2keys": "Ok tuşları · Sağ Shift takviye · Enter atılma · / bomba",
+  "campaign": "Kampanya seviyesi seç",
+  "pickLevel": "Bir seviye seç; 2. oyuncu da katılacak"
+ },
+ "online": {
+  "error": "Odaya bağlanılamadı ({code})",
+  "codePh": "Oda kodu",
+  "namePh": "Pilot adın",
+  "badName": "Ad en az 2 harf olmalı",
+  "intro": "Herkes aynı tohumla, kendi ekranında {s} dakika uçar. Rakiplerin soluk gemiler olarak görünür. En yüksek skor kazanır.",
+  "name": "Pilot adı",
+  "quick": "Hızlı eşleş",
+  "create": "Özel oda kur",
+  "lobby": "Site lobisini aç",
+  "join": "Katıl",
+  "localNote": "Site dışında odalar yalnız bu tarayıcının sekmeleri arasında çalışır: oyunu iki sekmede açıp dene.",
+  "room": "Yarış odası",
+  "code": "Oda kodu",
+  "host": "oda kurucusu",
+  "waiting": "Rakip bekleniyor…",
+  "ready": "{n} pilot hazır",
+  "leave": "Odadan çık",
+  "start": "Yarışı başlat",
+  "notHost": "Yarışı yalnız oda kurucusu başlatır",
+  "waitHost": "Oda kurucusu bekleniyor",
+  "you": "Sen",
+  "again": "Yeni yarış",
+  "toRoom": "Odaya dön",
+  "waitOthers": "Rakipler bitirmeyi bekliyor…"
+ },
+ "boards": {
+  "local": "Site dışında yalnız kendi rekorun tutulur.",
+  "empty": "Henüz skor yok.",
+  "yours": "Senin rekorun",
+  "error": "Skorlar şu an alınamadı."
+ },
+ "board": {
+  "endless": "Sonsuz",
+  "daily": "Günlük",
+  "bossrush": "Boss koşusu",
+  "stars": "Kampanya yıldızları",
+  "race-wins": "Yarış galibiyeti"
+ },
+ "ach": {
+  "first-flight": {
+   "name": "İlk uçuş",
+   "desc": "Bir kampanya seviyesini bitir."
+  },
+  "first-boss": {
+   "name": "Dev avcısı",
+   "desc": "Bir boss yen."
+  },
+  "all-bosses": {
+   "name": "Beş muhafız",
+   "desc": "Beş boss'un hepsini yen."
+  },
+  "campaign": {
+   "name": "Kaçış tamam",
+   "desc": "Kampanyayı bitir."
+  },
+  "all-stars": {
+   "name": "Yıldız koleksiyoncusu",
+   "desc": "Kampanyadaki 75 yıldızın hepsini topla."
+  },
+  "flawless": {
+   "name": "Kusursuz",
+   "desc": "Gövdeye hiç hasar almadan bir seviye bitir."
+  },
+  "grazer": {
+   "name": "Sıyırma ustası",
+   "desc": "Tek oyunda 200 mermiyi sıyır."
+  },
+  "duster": {
+   "name": "Toz baronu",
+   "desc": "Toplam 10.000 yıldız tozu topla."
+  },
+  "maxed": {
+   "name": "Tam donanım",
+   "desc": "Bir yükseltmeyi en üst düzeye çıkar."
+  },
+  "fleet": {
+   "name": "Filo",
+   "desc": "Üç geminin hepsine sahip ol."
+  },
+  "endless-5": {
+   "name": "Dayanıklı",
+   "desc": "Sonsuz kaçışta 5 dakika hayatta kal."
+  },
+  "endless-100k": {
+   "name": "Yüz bin",
+   "desc": "Sonsuz kaçışta 100.000 puana ulaş."
+  },
+  "daily": {
+   "name": "Günün pilotu",
+   "desc": "Bir günlük görevi uç."
+  },
+  "race-win": {
+   "name": "Birinci",
+   "desc": "Çevrimiçi bir yarış kazan."
+  },
+  "crew": {
+   "name": "Ekip işi",
+   "desc": "Aynı cihazda iki kişi bir seviye bitirin."
+  },
+  "no-bomb-boss": {
+   "name": "Çıplak elle",
+   "desc": "Hiç bomba kullanmadan bir boss yen."
+  },
+  "chain-8": {
+   "name": "Zincir",
+   "desc": "x8 çarpana ulaş."
+  },
+  "bossrush": {
+   "name": "Maraton",
+   "desc": "Boss koşusunu bitir."
+  },
+  "hidden": "Gizli başarım",
+  "unlocked": "Başarım: {name}"
+ },
+ "howto": {
+  "move": "Hareket",
+  "boost": "Takviye (basılı tut)",
+  "dash": "Faz atlaması",
+  "bomb": "Nova bombası",
+  "pause": "Duraklat",
+  "key": {
+   "move": "WASD / oklar",
+   "boost": "Shift ya da K",
+   "dash": "Boşluk ya da J",
+   "bomb": "Q, E, B ya da L",
+   "pause": "Esc ya da P"
+  },
+  "pad": {
+   "move": "Sol çubuk / yön tuşları",
+   "boost": "RT ya da RB",
+   "dash": "A",
+   "bomb": "B ya da Y",
+   "pause": "Start"
+  },
+  "touch": {
+   "move": "Ekranda parmağını kaydır",
+   "boost": "Takviye düğmesi",
+   "dash": "Atılma düğmesi",
+   "bomb": "Bomba düğmesi",
+   "pause": "Sağ üstteki düğme"
+  },
+  "wave": {
+   "t": "Çöküş dalgası",
+   "d": "Ekranın altından turuncu bir dalga yükselir. İçinde kalırsan yanarsın ve yakaladığı toz kaybolur. Takviye açıkken dalga geri çekilir, sen daha hızlı ilerlersin ve puanlar artar ama enerji harcarsın."
+  },
+  "graze": {
+   "t": "Sıyırma",
+   "d": "Mermilerin hemen yanından geçmek enerji ve çarpan kazandırır. Vuruş noktan geminin ortasındaki küçük beyaz noktadır."
+  },
+  "mult": {
+   "t": "Çarpan",
+   "d": "Art arda vuruşlar çarpanı x8'e kadar çıkarır. Hasar alınca x1'e düşer."
+  },
+  "dust": {
+   "t": "Yıldız tozu",
+   "d": "Düşen tozla hangarda gemi ve yükseltme alırsın. Yeşil kargo gemileri güçlendirici bırakır."
+  },
+  "stars": {
+   "t": "Yıldızlar",
+   "d": "Her seviyede üç yıldız var: bitir, hedef skora ulaş, gövdeye hasar almadan bitir."
+  },
+  "keyboard": "Klavye",
+  "gamepad": "Oyun kolu",
+  "touchT": "Dokunmatik"
+ },
+ "power": {
+  "weapon": "Silah +1",
+  "shield": "Kalkan",
+  "bomb": "Bomba",
+  "magnet": "Mıknatıs",
+  "overdrive": "Aşırı yük",
+  "slow": "Zaman bükücü",
+  "drone": "Yardımcı dron",
+  "energy": "Enerji"
+ },
+ "powerDesc": {
+  "weapon": "Silah düzeyini artırır (en çok 5)",
+  "shield": "Kalkanı doldurur, gövdeyi biraz onarır",
+  "bomb": "Bir nova bombası",
+  "magnet": "10 saniye bütün tozu çeker",
+  "overdrive": "8 saniye neredeyse iki kat atış",
+  "slow": "6 saniye düşmanlar yavaşlar",
+  "drone": "20 saniye iki dron yanında ateş eder",
+  "energy": "Enerjiyi doldurur"
+ },
+ "settings": {
+  "language": "Dil",
+  "music": "Müzik",
+  "sfx": "Ses efektleri",
+  "reduced": "Azaltılmış hareket",
+  "shake": "Ekran sarsıntısı",
+  "autofire": "Otomatik ateş",
+  "touch": "Dokunmatik düğmeler",
+  "sens": "Dokunmatik hassasiyeti",
+  "fullscreen": "Tam ekran",
+  "reset": "İlerlemeyi sıfırla",
+  "resetConfirm": "Bütün ilerleme, toz ve gemiler silinsin mi? Bu geri alınamaz.",
+  "resetDone": "İlerleme sıfırlandı",
+  "opt": {
+   "auto": "Sisteme göre",
+   "on": "Açık",
+   "off": "Kapalı",
+   "true": "Açık",
+   "false": "Kapalı"
+  }
+ },
+ "pause": {
+  "title": "Duraklatıldı",
+  "resume": "Devam et",
+  "restart": "Baştan başla",
+  "quit": "Menüye dön"
+ },
+ "results": {
+  "score": "Skor",
+  "time": "Süre",
+  "dust": "Toz",
+  "kills": "Düşen düşman",
+  "bonus": "Seviye ödülü +{n}",
+  "grazes": "{n} sıyırma",
+  "maxMult": "En yüksek çarpan x{n}",
+  "record": {
+   "level": "Seviye rekoru",
+   "endless": "Sonsuz rekoru",
+   "daily": "Bugünün rekoru",
+   "bossrush": "Boss koşusu rekoru"
+  },
+  "next": "Sonraki seviye",
+  "retry": "Tekrar",
+  "menu": "Menü",
+  "clear": "Bölge geçildi",
+  "fail": "Dalga yakaladı",
+  "raceWin": "Yarışı kazandın",
+  "raceDone": "Yarış bitti",
+  "rushDone": "Beş boss da düştü",
+  "over": "Kaçış bitti"
+ },
+ "hud": {
+  "warning": "UYARI",
+  "bossDown": "Boss düştü",
+  "clear": "Bölge temiz",
+  "respawn": "Pilot geri döndü",
+  "dash": "Atılma",
+  "respawnIn": "{s} sn sonra dönüyor",
+  "bossLevel": "boss",
+  "timeLeft": "Kalan {s} sn",
+  "waveWarn": "DALGA YÜKSELİYOR · TAKVİYE YAP"
+ },
+ "touch": {
+  "boost": "Takviye",
+  "dash": "Atıl",
+  "bomb": "Bomba"
+ }
+}

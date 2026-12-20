@@ -1,0 +1,468 @@
+{
+ "game": {
+  "title": "Star Escape",
+  "tagline": "A collapsing star is on your tail. Boost, graze, escape."
+ },
+ "ui": {
+  "back": "Back",
+  "dust": "Stardust",
+  "pilot": "Pilot: {name}",
+  "guest": "Guest pilot",
+  "signIn": "Sign in",
+  "loading": "Loading…",
+  "pilotFallback": "Pilot"
+ },
+ "menu": {
+  "campaign": "Campaign",
+  "campaignSub": "{stars}/{max} stars",
+  "endless": "Endless run",
+  "endlessSub": "The wave never stops",
+  "best": "Best: {score}",
+  "daily": "Daily challenge",
+  "dailySub": "Today's rules, one seed",
+  "bossrush": "Boss rush",
+  "bossrushSub": "Five bosses back to back, against the clock",
+  "bestTime": "Best time: {time}",
+  "bossrushLocked": "Beat a boss in the campaign first",
+  "multi": "Multiplayer",
+  "multiSub": "Co-op on one device or an online race",
+  "hangar": "Hangar",
+  "hangarSub": "Ships and upgrades",
+  "howto": "How to play",
+  "boards": "Leaderboards",
+  "achievements": "Achievements",
+  "settings": "Settings",
+  "race": "Online race"
+ },
+ "campaign": {
+  "levelAria": "Level {id}"
+ },
+ "sector": {
+  "0": {
+   "name": "Crimson Nebula",
+   "desc": "The wave's first traces. Learn to slip between drones and rocks."
+  },
+  "1": {
+   "name": "Ice Belt",
+   "desc": "A frozen belt full of mine layers and splitting crystals."
+  },
+  "2": {
+   "name": "The Rift",
+   "desc": "Where space tears open: gravity wells, lancers and shielded guards."
+  },
+  "3": {
+   "name": "Twin Moons",
+   "desc": "Snipers lie in wait under the pull of two moons."
+  },
+  "4": {
+   "name": "Collapsing Star",
+   "desc": "The last leg of the escape. Everything at once and the wave at its fastest."
+  }
+ },
+ "level": {
+  "title": "Level {id}",
+  "desc": "Cross {dist} units without getting caught by the wave.",
+  "stars": "Stars",
+  "best": "Best",
+  "target": "Target",
+  "goal1": "Finish the level",
+  "goal2": "Reach {score} points",
+  "goal3": "Finish without hull damage (shield hits are fine)",
+  "ship": "Ship: {ship}",
+  "coop": "Add a second player on this device",
+  "p2ship": "Player 2 ship",
+  "start": "Launch"
+ },
+ "boss": {
+  "gozcu": {
+   "name": "The Sentinel",
+   "desc": "A ring with six nodes. Watch for the gaps in its spirals."
+  },
+  "kovan": {
+   "name": "Hive Mother",
+   "desc": "Keeps spawning drones and sweeps the field with a turning beam."
+  },
+  "kurt": {
+   "name": "Rift Serpent",
+   "desc": "Tear off its segments one by one; it rages once the body is gone."
+  },
+  "ay": {
+   "name": "Twin Moons",
+   "desc": "Two moons guard each other. Down one and the other speeds up."
+  },
+  "bekci": {
+   "name": "Warden of the Collapsing Star",
+   "desc": "The three-phase final guardian: turning beams, bullet curtains and gravity."
+  }
+ },
+ "ship": {
+  "serce": {
+   "name": "Sparrow",
+   "desc": "Balanced and nimble. Its spread shot widens as it levels up."
+  },
+  "kartal": {
+   "name": "Eagle",
+   "desc": "Heavily armoured. Its piercing lance goes through shields too."
+  },
+  "turna": {
+   "name": "Crane",
+   "desc": "The fastest. Homing missiles back up its needle shot."
+  }
+ },
+ "hangar": {
+  "selected": "Selected",
+  "select": "Select",
+  "lockedUntil": "Unlocks at {sector}",
+  "buy": "Buy for ✦ {cost}",
+  "noDust": "Not enough stardust",
+  "stat": {
+   "hull": "Hull",
+   "shield": "Shield",
+   "speed": "Speed",
+   "energy": "Energy"
+  },
+  "upgrades": "Upgrades (apply to every ship)",
+  "max": "Maxed"
+ },
+ "upgrade": {
+  "hull": {
+   "name": "Hull plating",
+   "desc": "+12% hull per level"
+  },
+  "shield": {
+   "name": "Shield generator",
+   "desc": "+14% shield per level"
+  },
+  "engine": {
+   "name": "Engine",
+   "desc": "Faster flight, shorter dash cooldown"
+  },
+  "power": {
+   "name": "Weapon power",
+   "desc": "+10% damage per level"
+  },
+  "rate": {
+   "name": "Fire rate",
+   "desc": "+8% fire rate per level"
+  },
+  "magnet": {
+   "name": "Dust magnet",
+   "desc": "Pulls stardust from further away"
+  },
+  "bomb": {
+   "name": "Bomb bay",
+   "desc": "Carry one more bomb and start with more"
+  },
+  "energy": {
+   "name": "Energy cell",
+   "desc": "More energy and faster recharge"
+  }
+ },
+ "daily": {
+  "intro": "Everyone flies the same seed with the same two rules today. Resets at midnight UTC.",
+  "date": "Day: {date}",
+  "start": "Fly today's challenge"
+ },
+ "mutator": {
+  "glass": {
+   "name": "Glass hull",
+   "desc": "Half the hull, but 1.5x points."
+  },
+  "swarm": {
+   "name": "Swarm",
+   "desc": "Enemies arrive 40% more often."
+  },
+  "rich": {
+   "name": "Dust storm",
+   "desc": "Double stardust drops."
+  },
+  "fast": {
+   "name": "Fast current",
+   "desc": "Everything scrolls 30% faster."
+  },
+  "heavy": {
+   "name": "Heavy armour",
+   "desc": "Enemies are 30% tougher."
+  },
+  "nopower": {
+   "name": "Locked weapon",
+   "desc": "No weapon pickups, but you start at level 3."
+  },
+  "bullethell": {
+   "name": "Bullet storm",
+   "desc": "More and faster bullets; grazing builds the multiplier twice as fast."
+  },
+  "tide": {
+   "name": "Rising tide",
+   "desc": "The collapse wave rises 60% faster."
+  }
+ },
+ "multi": {
+  "coop": "Co-op on one device",
+  "coopSub": "Two ships, one screen, shared score",
+  "online": "Online race",
+  "onlineSub": "2-4 pilots, same seed, 3 minutes"
+ },
+ "coop": {
+  "intro": "You both flee the same wave. If one of you goes down, they return after 8 seconds; if both do, the run ends. Each connected gamepad drives one player.",
+  "p1": "Player 1",
+  "p1keys": "WASD move · Left Shift boost · Space dash · Q bomb",
+  "p2": "Player 2",
+  "p2keys": "Arrow keys · Right Shift boost · Enter dash · / bomb",
+  "campaign": "Pick a campaign level",
+  "pickLevel": "Pick a level; player 2 will join in"
+ },
+ "online": {
+  "error": "Could not reach the room ({code})",
+  "codePh": "Room code",
+  "namePh": "Your pilot name",
+  "badName": "Name needs at least 2 letters",
+  "intro": "Everyone flies the same seed on their own screen for {s} minutes. Rivals show up as faded ships. Highest score wins.",
+  "name": "Pilot name",
+  "quick": "Quick match",
+  "create": "Create a private room",
+  "lobby": "Open the site lobby",
+  "join": "Join",
+  "localNote": "Outside the site, rooms only work between tabs of this browser: open the game in two tabs to try it.",
+  "room": "Race room",
+  "code": "Room code",
+  "host": "host",
+  "waiting": "Waiting for a rival…",
+  "ready": "{n} pilots ready",
+  "leave": "Leave room",
+  "start": "Start race",
+  "notHost": "Only the host can start the race",
+  "waitHost": "Waiting for the host",
+  "you": "You",
+  "again": "New race",
+  "toRoom": "Back to room",
+  "waitOthers": "Waiting for rivals to finish…"
+ },
+ "boards": {
+  "local": "Outside the site only your own record is kept.",
+  "empty": "No scores yet.",
+  "yours": "Your best",
+  "error": "Scores are unavailable right now."
+ },
+ "board": {
+  "endless": "Endless",
+  "daily": "Daily",
+  "bossrush": "Boss rush",
+  "stars": "Campaign stars",
+  "race-wins": "Race wins"
+ },
+ "ach": {
+  "first-flight": {
+   "name": "First flight",
+   "desc": "Finish a campaign level."
+  },
+  "first-boss": {
+   "name": "Giant hunter",
+   "desc": "Defeat a boss."
+  },
+  "all-bosses": {
+   "name": "Five guardians",
+   "desc": "Defeat all five bosses."
+  },
+  "campaign": {
+   "name": "Escaped",
+   "desc": "Finish the campaign."
+  },
+  "all-stars": {
+   "name": "Star collector",
+   "desc": "Collect all 75 campaign stars."
+  },
+  "flawless": {
+   "name": "Flawless",
+   "desc": "Finish a level without hull damage."
+  },
+  "grazer": {
+   "name": "Graze master",
+   "desc": "Graze 200 bullets in one run."
+  },
+  "duster": {
+   "name": "Dust baron",
+   "desc": "Collect 10,000 stardust in total."
+  },
+  "maxed": {
+   "name": "Fully kitted",
+   "desc": "Max out an upgrade."
+  },
+  "fleet": {
+   "name": "Fleet",
+   "desc": "Own all three ships."
+  },
+  "endless-5": {
+   "name": "Enduring",
+   "desc": "Survive 5 minutes in an endless run."
+  },
+  "endless-100k": {
+   "name": "Hundred grand",
+   "desc": "Score 100,000 in an endless run."
+  },
+  "daily": {
+   "name": "Pilot of the day",
+   "desc": "Fly a daily challenge."
+  },
+  "race-win": {
+   "name": "First place",
+   "desc": "Win an online race."
+  },
+  "crew": {
+   "name": "Teamwork",
+   "desc": "Finish a level with two players on one device."
+  },
+  "no-bomb-boss": {
+   "name": "Bare hands",
+   "desc": "Defeat a boss without using a bomb."
+  },
+  "chain-8": {
+   "name": "Chain reaction",
+   "desc": "Reach the x8 multiplier."
+  },
+  "bossrush": {
+   "name": "Marathon",
+   "desc": "Finish the boss rush."
+  },
+  "hidden": "Hidden achievement",
+  "unlocked": "Achievement: {name}"
+ },
+ "howto": {
+  "move": "Move",
+  "boost": "Boost (hold)",
+  "dash": "Phase dash",
+  "bomb": "Nova bomb",
+  "pause": "Pause",
+  "key": {
+   "move": "WASD / arrows",
+   "boost": "Shift or K",
+   "dash": "Space or J",
+   "bomb": "Q, E, B or L",
+   "pause": "Esc or P"
+  },
+  "pad": {
+   "move": "Left stick / d-pad",
+   "boost": "RT or RB",
+   "dash": "A",
+   "bomb": "B or Y",
+   "pause": "Start"
+  },
+  "touch": {
+   "move": "Drag anywhere on screen",
+   "boost": "Boost button",
+   "dash": "Dash button",
+   "bomb": "Bomb button",
+   "pause": "Top-right button"
+  },
+  "wave": {
+   "t": "The collapse wave",
+   "d": "An orange wave rises from the bottom of the screen. Stay inside and you burn, and any dust it touches is lost. Boosting pushes it back, moves you faster and raises your points, but costs energy."
+  },
+  "graze": {
+   "t": "Grazing",
+   "d": "Passing right next to bullets earns energy and multiplier. Your hitbox is the small white dot in the middle of the ship."
+  },
+  "mult": {
+   "t": "Multiplier",
+   "d": "Kills in quick succession push the multiplier up to x8. Taking a hit drops it back to x1."
+  },
+  "dust": {
+   "t": "Stardust",
+   "d": "Spend dropped dust on ships and upgrades in the hangar. Green cargo ships drop power-ups."
+  },
+  "stars": {
+   "t": "Stars",
+   "d": "Every level has three stars: finish it, reach the target score, finish without hull damage."
+  },
+  "keyboard": "Keyboard",
+  "gamepad": "Gamepad",
+  "touchT": "Touch"
+ },
+ "power": {
+  "weapon": "Weapon +1",
+  "shield": "Shield",
+  "bomb": "Bomb",
+  "magnet": "Magnet",
+  "overdrive": "Overdrive",
+  "slow": "Time bender",
+  "drone": "Wing drone",
+  "energy": "Energy"
+ },
+ "powerDesc": {
+  "weapon": "Raises weapon level (max 5)",
+  "shield": "Refills shield, repairs some hull",
+  "bomb": "One nova bomb",
+  "magnet": "Pulls in all dust for 10 seconds",
+  "overdrive": "Almost double fire rate for 8 seconds",
+  "slow": "Slows enemies for 6 seconds",
+  "drone": "Two drones fire beside you for 20 seconds",
+  "energy": "Refills energy"
+ },
+ "settings": {
+  "language": "Language",
+  "music": "Music",
+  "sfx": "Sound effects",
+  "reduced": "Reduced motion",
+  "shake": "Screen shake",
+  "autofire": "Auto-fire",
+  "touch": "Touch buttons",
+  "sens": "Touch sensitivity",
+  "fullscreen": "Fullscreen",
+  "reset": "Reset progress",
+  "resetConfirm": "Erase all progress, dust and ships? This cannot be undone.",
+  "resetDone": "Progress reset",
+  "opt": {
+   "auto": "Follow system",
+   "on": "On",
+   "off": "Off",
+   "true": "On",
+   "false": "Off"
+  }
+ },
+ "pause": {
+  "title": "Paused",
+  "resume": "Resume",
+  "restart": "Restart",
+  "quit": "Quit to menu"
+ },
+ "results": {
+  "score": "Score",
+  "time": "Time",
+  "dust": "Dust",
+  "kills": "Enemies downed",
+  "bonus": "Level bonus +{n}",
+  "grazes": "{n} grazes",
+  "maxMult": "Top multiplier x{n}",
+  "record": {
+   "level": "Level record",
+   "endless": "Endless record",
+   "daily": "Today's record",
+   "bossrush": "Boss rush record"
+  },
+  "next": "Next level",
+  "retry": "Retry",
+  "menu": "Menu",
+  "clear": "Sector cleared",
+  "fail": "The wave caught you",
+  "raceWin": "You won the race",
+  "raceDone": "Race over",
+  "rushDone": "All five bosses down",
+  "over": "Run over"
+ },
+ "hud": {
+  "warning": "WARNING",
+  "bossDown": "Boss down",
+  "clear": "Sector clear",
+  "respawn": "Pilot is back",
+  "dash": "Dash",
+  "respawnIn": "Back in {s}s",
+  "bossLevel": "boss",
+  "timeLeft": "{s}s left",
+  "waveWarn": "WAVE RISING · BOOST"
+ },
+ "touch": {
+  "boost": "Boost",
+  "dash": "Dash",
+  "bomb": "Bomb"
+ }
+}
