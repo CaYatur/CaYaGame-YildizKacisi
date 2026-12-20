@@ -51,14 +51,14 @@ npm run art       # simge ve kapak görsellerini yeniden üretir (Python + Pillo
 - `cayagame.json`: game.cayadev.com tanım dosyası (kipler, skor tabloları, başarımlar, diller).
 - `js/core/`: oyunun kuralları. `sim.js` çizimden bağımsız, sabit adımlı ve tohumlu benzetimdir (aynı tohum aynı oyunu üretir); `data.js` gemi, düşman, seviye ve yükseltme verisi; `progress.js` kayıt mantığı.
 - `js/render.js` canvas çizimi, `js/audio.js` WebAudio ile üretilen ses ve müzik (ses dosyası yok), `js/input.js` klavye, oyun kolu ve dokunmatik, `js/net.js` çevrimiçi yarış, `js/app.js` menüler ve akış.
-- `js/boot.js`: önce sitenin SDK'sını (`/sdk/v1/cayagame.js`), yoksa `vendor/cayagame.js` kopyasını yükler. Tarayıcı deposu kapalı bir çerçevede açılırsa SDK'nın küçük yedeği `js/sdk-lite.js` kullanılır.
+- `js/boot.js`: önce sitenin SDK'sını (`/sdk/v1/cayagame.js`), yoksa `vendor/cayagame.js` kopyasını yükler.
 - `locales/tr.json`, `locales/en.json`: bütün metinler.
 
 ## Emeği geçenler
 
 - Yapım: Çağan Turgut (CaYaDev).
 - Yazı tipi: [Geist](https://vercel.com/font), Vercel ve basement.studio, SIL Open Font License 1.1 (`assets/fonts/OFL-Geist.txt`).
-- `vendor/cayagame.js`: CaYaGame SDK v1.0.1 (game.cayadev.com).
+- `vendor/cayagame.js`: CaYaGame SDK v1.0.2 (game.cayadev.com).
 - Bütün görseller canvas ile çizilir, bütün sesler tarayıcıda üretilir; dışarıdan alınmış görsel ya da ses yoktur.
 
 ## Lisans

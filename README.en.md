@@ -51,14 +51,14 @@ npm run art       # regenerates the icon and cover (Python + Pillow)
 - `cayagame.json`: the game.cayadev.com manifest (modes, leaderboards, achievements, languages).
 - `js/core/`: the rules. `sim.js` is a renderer-independent, fixed-step, seeded simulation (the same seed plays the same game); `data.js` holds ships, enemies, levels and upgrades; `progress.js` the save logic.
 - `js/render.js` canvas drawing, `js/audio.js` WebAudio synthesized sound and music (no audio files), `js/input.js` keyboard, gamepad and touch, `js/net.js` online races, `js/app.js` menus and flow.
-- `js/boot.js`: loads the site's SDK (`/sdk/v1/cayagame.js`) first, otherwise the copy in `vendor/cayagame.js`. In a frame where browser storage is blocked it uses the SDK's small fallback `js/sdk-lite.js`.
+- `js/boot.js`: loads the site's SDK (`/sdk/v1/cayagame.js`) first, otherwise the copy in `vendor/cayagame.js`.
 - `locales/tr.json`, `locales/en.json`: all texts.
 
 ## Credits
 
 - Made by Çağan Turgut (CaYaDev).
 - Typeface: [Geist](https://vercel.com/font) by Vercel and basement.studio, SIL Open Font License 1.1 (`assets/fonts/OFL-Geist.txt`).
-- `vendor/cayagame.js`: CaYaGame SDK v1.0.1 (game.cayadev.com).
+- `vendor/cayagame.js`: CaYaGame SDK v1.0.2 (game.cayadev.com).
 - All graphics are drawn with canvas and all sound is generated in the browser; there are no third-party images or audio files.
 
 ## License

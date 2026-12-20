@@ -14,7 +14,7 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (window) {
   'use strict';
 
-  var VERSION = '1.0.1';
+  var VERSION = '1.0.2';
   var listeners = {};
   function on(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); return function () { off(ev, fn); }; }
   function off(ev, fn) { listeners[ev] = (listeners[ev] || []).filter(function (f) { return f !== fn; }); }
@@ -265,10 +265,15 @@
 
   // Ayrı kökende (game.cayadev.com'da) tarayıcının localStorage'ı kapalıdır. Oyun localStorage kullanıyorsa
   // aynı arayüzle sitenin sakladığı bir yerine geçer. init() bitmeden okunanlar boş gelir.
+  // SDK'nın kendi yerel kayıtları (tek başına kipte) yalnız tarayıcının gerçek deposuna yazılır, hiçbir zaman
+  // aşağıdaki yedeğe değil: yedek storage.set'i çağırır, o da yerel kaydı tetikler; aynı yere yazmak sonsuz döngü olurdu.
+  var realLS = null; var realSS = null;
+  function probe(name) {
+    try { var st = window[name]; st.setItem('__cg', '1'); st.removeItem('__cg'); return st; } catch (e) { return null; }
+  }
   function installLocalStoragePolyfill() {
-    var broken = false;
-    try { var ls = window.localStorage; ls.setItem('__cg', '1'); ls.removeItem('__cg'); } catch (e) { broken = true; }
-    if (!broken) return false;
+    realLS = probe('localStorage'); realSS = probe('sessionStorage');
+    if (realLS) return false;
     var shim = {
       getItem: function (k) { var v = storage.get('ls:' + k); return v === undefined ? null : String(v); },
       setItem: function (k, v) { storage.set('ls:' + k, String(v)); },
@@ -380,9 +385,11 @@
 
   // ------------------------------------------------------------ tek başına kip (geliştirme)
   var dev = { channel: null, peers: {}, timer: null, joinedAt: 0 };
-  function localGet() { try { return JSON.parse(window.localStorage.getItem(storageKey()) || '{}'); } catch (e) { return {}; } }
-  function localPut() { try { window.localStorage.setItem(storageKey(), JSON.stringify(state.storage)); } catch (e) { /* */ } }
+  // Tarayıcının deposu kapalıysa (ör. sandbox'lı çerçeve) veri yalnız bu sayfanın belleğinde kalır.
+  function localGet() { if (!realLS) return {}; try { return JSON.parse(realLS.getItem(storageKey()) || '{}'); } catch (e) { return {}; } }
+  function localPut() { if (!realLS) return; try { realLS.setItem(storageKey(), JSON.stringify(state.storage)); } catch (e) { /* */ } }
 
+  var devMem = {};
   function standaloneInit() {
     var conf = options.languages || null;
     var loadManifest = options.manifest === false ? Promise.resolve(null)
@@ -402,8 +409,8 @@
         return fetch(files.replace('{lang}', l)).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { messages[l] = flatten(j); }).catch(function () { messages[l] = {}; });
       }) : [];
       state.game = { slug: (m && m.id) || 'game', version: (m && m.version) || '0.0.0' };
-      var guestName = null; try { guestName = window.localStorage.getItem('cg:dev:name'); } catch (e) { /* */ }
-      var pid = null; try { pid = sessionStorage.getItem('cg:dev:pid'); if (!pid) { pid = 'dev' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('cg:dev:pid', pid); } } catch (e) { pid = 'dev' + Math.random().toString(36).slice(2, 10); }
+      var guestName = null; try { guestName = realLS ? realLS.getItem('cg:dev:name') : devMem.name || null; } catch (e) { /* */ }
+      var pid = null; try { pid = realSS ? realSS.getItem('cg:dev:pid') : null; if (!pid) { pid = 'dev' + Math.random().toString(36).slice(2, 10); if (realSS) realSS.setItem('cg:dev:pid', pid); } } catch (e) { pid = 'dev' + Math.random().toString(36).slice(2, 10); }
       return Promise.all(loads).then(function () {
         return {
           player: { id: pid, name: guestName, avatar: null, guest: true, signedIn: false, nameSource: guestName ? 'typed' : 'none', avatarSource: 'game' },
@@ -468,7 +475,7 @@
       case 'player.setName': {
         var n = String(a.name || '').trim().slice(0, 24);
         if (n.length < 2) return Promise.reject(Object.assign(new Error('BAD_NAME'), { code: 'BAD_NAME' }));
-        try { window.localStorage.setItem('cg:dev:name', n); } catch (e) { /* */ }
+        try { if (realLS) realLS.setItem('cg:dev:name', n); else devMem.name = n; } catch (e) { /* */ }
         return Promise.resolve(Object.assign({}, state.player, { name: n, nameSource: 'typed' }));
       }
       case 'save.get': return Promise.resolve({ data: state.storage['save:' + a.slot] === undefined ? null : state.storage['save:' + a.slot], local: true });

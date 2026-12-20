@@ -1,5 +1,5 @@
-/* Yıldız Kaçışı: yükleyici. Önce sitenin SDK'sını (/sdk/v1) dener; yoksa depodaki kopyayı, tarayıcı deposu
-   kapalı bir çerçevedeyse küçük yedeği (js/sdk-lite.js) yükler. Sonra oyun dosyalarını sırayla yükler. */
+/* Yıldız Kaçışı: yükleyici. Önce sitenin SDK'sını (/sdk/v1) dener, yoksa depodaki kopyayı (vendor/cayagame.js)
+   yükler. Sonra oyun dosyalarını sırayla yükler. */
 (function () {
   'use strict';
   var GAME = ['js/core/rng.js', 'js/core/data.js', 'js/core/sim.js', 'js/core/progress.js', 'js/audio.js', 'js/input.js', 'js/render.js', 'js/net.js', 'js/app.js'];
@@ -10,9 +10,8 @@
       document.head.appendChild(s);
     });
   }
-  function storageWorks() { try { var k = '__yk'; window.localStorage.setItem(k, '1'); window.localStorage.removeItem(k); return true; } catch (e) { return false; } }
   function sdk() {
-    var local = function () { return load(storageWorks() ? 'vendor/cayagame.js' : 'js/sdk-lite.js'); };
+    var local = function () { return load('vendor/cayagame.js'); };
     if (location.protocol === 'file:') return local();
     return load('/sdk/v1/cayagame.js').then(function () { if (!window.CaYaGame) throw new Error('no sdk'); }).catch(local);
   }
