@@ -155,7 +155,15 @@
     r.poll = function () {
       if (r.phase === 'waiting' && Date.now() - r.endedAt > 12000) { r.phase = 'finished'; call('onEnd', ranking()); }
     };
-    r.backToLobby = function () { r.phase = 'lobby'; if (sdk.rooms.isHost) send({ t: 'lobby' }); call('onLobby'); };
+    r.backToLobby = function () {
+      r.phase = 'lobby';
+      if (sdk.rooms.isHost) {
+        send({ t: 'lobby' });
+        // Lobiye dönüldü: oda sitede yeniden "Bekliyor" görünsün
+        if (sdk.rooms.setProps) sdk.rooms.setProps({ started: false }).catch(function () {});
+      }
+      call('onLobby');
+    };
     r.leave = function () {
       r.phase = 'idle'; r.players = {};
       r.offs.forEach(function (f) { if (typeof f === 'function') f(); }); r.offs = [];

@@ -44,9 +44,12 @@
     };
   }
 
+  var padsBlocked = false;
   function pads() {
     var list = [];
-    try { var g = navigator.getGamepads ? navigator.getGamepads() : []; for (var i = 0; i < g.length; i++) if (g[i] && g[i].connected) list.push(g[i]); } catch (e) { /* */ }
+    // İzin politikası oyun kolunu engelliyorsa (SecurityError) bu oturumda bir daha yoklanmaz
+    if (padsBlocked) return list;
+    try { var g = navigator.getGamepads ? navigator.getGamepads() : []; for (var i = 0; i < g.length; i++) if (g[i] && g[i].connected) list.push(g[i]); } catch (e) { padsBlocked = true; }
     return list;
   }
   function padFor(pad, slot) {
