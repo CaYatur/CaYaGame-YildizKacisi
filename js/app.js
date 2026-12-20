@@ -398,8 +398,10 @@
       h('label', { class: 'field' }, [h('span', { text: t('settings.sens') }), sens]),
       h('div', { class: 'row center' }, [
         SDK.env === 'hub' ? btn(t('settings.fullscreen'), function () { SDK.ui.fullscreen(true); }, 'ghost') : null,
-        btn(t('settings.reset'), function () {
-          if (!root.confirm(t('settings.resetConfirm'))) return;
+        btn(t('settings.reset'), function (e) {
+          // site çerçevesinde confirm() kapalı olabilir: iki adımlı onay sayfanın içinde
+          var b = e.currentTarget || e.target;
+          if (!b.getAttribute('data-armed')) { b.setAttribute('data-armed', '1'); b.textContent = t('settings.resetConfirm'); return; }
           app.prog = P.fresh(); app.prog.updatedAt = Date.now(); persist(true); toast(t('settings.resetDone')); show('title');
         }, 'ghost danger'),
       ]),

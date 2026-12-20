@@ -409,7 +409,7 @@
   "sens": "Dokunmatik hassasiyeti",
   "fullscreen": "Tam ekran",
   "reset": "İlerlemeyi sıfırla",
-  "resetConfirm": "Bütün ilerleme, toz ve gemiler silinsin mi? Bu geri alınamaz.",
+  "resetConfirm": "Emin misin? Bütün ilerleme silinir, silmek için tekrar bas",
   "resetDone": "İlerleme sıfırlandı",
   "opt": {
    "auto": "Sisteme göre",

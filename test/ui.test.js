@@ -189,6 +189,20 @@ test('çevrimiçi yarış uçtan uca: ikinci sekmeyle yarış, bekleme ve sıral
   assert.ok(YK.App._app.prog.ach.includes('race-win'));
 });
 
+test('ayarlar: ilerlemeyi sıfırlama iki basış ister', () => {
+  const app = YK.App._app;
+  const before = app.prog.dust;
+  app.prog.dust = 555;
+  YK.App.show('settings');
+  const b = buttons().find((x) => x.className.includes('danger'));
+  b.click();
+  assert.equal(app.prog.dust, 555, 'ilk basış silmez');
+  b.click();
+  assert.equal(app.prog.dust, 0);
+  assert.equal(app.screen, 'title');
+  void before;
+});
+
 test('konsolda hata yok', () => {
   assert.deepEqual(errors, []);
 });

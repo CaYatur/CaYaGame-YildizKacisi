@@ -409,7 +409,7 @@
   "sens": "Touch sensitivity",
   "fullscreen": "Fullscreen",
   "reset": "Reset progress",
-  "resetConfirm": "Erase all progress, dust and ships? This cannot be undone.",
+  "resetConfirm": "Sure? All progress will be erased. Press again to confirm",
   "resetDone": "Progress reset",
   "opt": {
    "auto": "Follow system",
