@@ -243,7 +243,10 @@
     "playerLeft": "{name} odadan ayrıldı",
     "reconnected": "{name} yeniden bağlandı",
     "hostChanged": "{name} artık oda kurucusu",
-    "closed": "Oda kapatıldı"
+    "closed": "Oda kapatıldı",
+    "reportSure": "Emin misin? Bildir",
+    "reported": "{name} bildirildi",
+    "reportFail": "Bildirim gönderilmedi"
   },
   "boards": {
     "local": "Site dışında yalnız kendi rekorun tutulur.",

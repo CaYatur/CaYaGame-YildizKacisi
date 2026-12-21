@@ -224,7 +224,12 @@ test('çevrimiçi oda: Bildir düğmesi yalnız diğer oyuncular için görünü
   SDK.rooms.report = (id, note) => { calls.push({ id, note }); return Promise.resolve({ ok: true }); };
   repBtns[0].click();
   await wait(20);
+  assert.equal(calls.length, 0, 'ilk basış yalnız onay ister');
+  assert.match(repBtns[0].textContent, /Sure\? Report/);
+  repBtns[0].click();
+  await wait(20);
   assert.equal(calls.length, 1);
+  assert.match(doc.getElementById('toast').textContent, /Bora reported/);
   assert.equal(calls[0].id, B.rooms.me);
   assert.equal(calls[0].note, undefined);
   SDK.rooms.report = orig;

@@ -132,3 +132,59 @@ test('SDK 1.0.3: report, room-sync, bağlantı kopması ve host devri', async (t
   assert.ok(eventsB.some((e) => e.startsWith('leave:')));
   await rb.leave();
 });
+
+test('sayfadan çıkıp dönen oyuncu aynı kişi olarak tanınır, süren tura kalan süreyle katılır, sonraki turda oynar', async (t) => {
+  const { A, B } = await twoPlayers();
+  const sessB = globalThis.sessionStorage; // B'nin sekmesinin deposu (aynı sekme yeniden açılınca aynı kalır)
+  let B2 = null;
+  t.after(async () => { await A.rooms.leave(); await B.rooms.leave(); if (B2) await B2.rooms.leave(); });
+  await A.rooms.join('T4'); await wait(50); await B.rooms.join('T4'); await wait(400);
+  let aEnd = null;
+  const ra = Net.createRace(A, { onEnd: (r) => { aEnd = r; } });
+  const rb = Net.createRace(B, {});
+  ra.enterRoom('Ayşe', 'serce'); rb.enterRoom('Bora', 'turna');
+  await wait(250);
+  const bId = B.rooms.me;
+  ra.start(42); await wait(150); ra.racing(); rb.racing();
+  assert.equal(A.rooms.state.match.round, 1);
+
+  // B sayfayı kapatır (bağlantı biter)
+  await rb.leave();
+  await wait(300);
+  assert.deepEqual(ra.roster().map((p) => p.name), ['Ayşe']);
+  // turun 60 sn önce başladığını varsayalım
+  await A.rooms.setState('match', Object.assign({}, A.rooms.state.match, { at: Date.now() - 60000 }));
+
+  // B aynı sekmede geri gelir: yeni SDK örneği, aynı oturum deposu
+  globalThis.sessionStorage = sessB;
+  B2 = loadSdkInstance('vendor/cayagame.js');
+  await B2.init();
+  assert.equal(B2.player.id, bId, 'aynı oyuncu kimliği');
+  await B2.rooms.join('T4');
+  await wait(400);
+  let b2Start = null;
+  const rb2 = Net.createRace(B2, { onStart: (d) => { b2Start = d; } });
+  rb2.enterRoom('Bora', 'turna');
+  await wait(300);
+  assert.ok(b2Start, 'süren tura katılır');
+  assert.equal(b2Start.seed, 42);
+  assert.ok(b2Start.timeLeft > 100 && b2Start.timeLeft <= 121, 'kalan süreyle: ' + b2Start.timeLeft);
+  const roster = ra.roster();
+  assert.equal(roster.length, 2, 'kopya oyuncu yok');
+  assert.deepEqual(roster.map((p) => [p.id === bId, p.name]).sort(), [[false, 'Ayşe'], [true, 'Bora']]);
+  assert.equal(ra.isHost, true, 'oda kurucusu değişmez');
+
+  // tur biter: B'nin skoru sayılır
+  rb2.racing();
+  ra.finish(100); rb2.finish(200);
+  await wait(250);
+  assert.deepEqual(aEnd.map((x) => [x.name, x.score]), [['Bora', 200], ['Ayşe', 100]]);
+
+  // sonraki tur: B normal oynar, eski tur yeniden başlamaz
+  ra.backToLobby(); await wait(150);
+  assert.equal(rb2.phase, 'lobby');
+  assert.equal(A.rooms.state.match, undefined, 'biten tur kaydı silinir');
+  b2Start = null;
+  ra.start(43); await wait(200);
+  assert.deepEqual(b2Start, { seed: 43 });
+});

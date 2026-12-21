@@ -6,7 +6,7 @@
   else { root.YK = root.YK || {}; root.YK.Net = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var SEND_EVERY = 0.15;
+  var SEND_EVERY = 0.15, RACE_SECONDS = 180;
 
   function createRace(sdk, hooks) {
     hooks = hooks || {};
@@ -42,7 +42,11 @@
       r.me = meId();
       if (m.from === r.me) return;
       switch (d.t) {
-        case 'hi': p = info(m.from); p.ship = d.ship || 'serce'; if (d.name) { p.name = String(d.name).slice(0, 24); p.named = true; } if (d.reply !== false) send({ t: 'hi', ship: r.myShip, name: r.myName, reply: false }); call('onLobby'); break;
+        case 'hi': p = info(m.from); p.ship = d.ship || 'serce'; if (d.name) { p.name = String(d.name).slice(0, 24); p.named = true; } if (d.reply !== false) send({ t: 'hi', ship: r.myShip, name: r.myName, reply: false });
+          // yeni gelen (ya da sayfayı yeniden açan) oyuncuya süren turu oda kurucusu bildirir
+          if (sdk.rooms.isHost && r.phase !== 'lobby' && r.phase !== 'idle' && r.phase !== 'finished' && currentMatch()) send({ t: 'match', m: currentMatch() }, m.from);
+          call('onLobby'); break;
+        case 'match': if (m.from !== sdk.rooms.hostId || !d.m) return; joinRunning(d.m); break;
         case 'start': if (m.from !== sdk.rooms.hostId) return; if (d.round && d.round <= r.round && r.phase !== 'lobby') return; begin(d.seed, d.round); break;
         case 'p': p = info(m.from); p.score = d.s | 0; p.alive = !!d.a; p.x = +d.x || 0; p.y = +d.y || 0; p.ship = d.sh || p.ship; call('onUpdate'); break;
         case 'end': p = info(m.from); p.score = d.s | 0; p.done = true; p.alive = false; checkDone(); call('onUpdate'); break;
@@ -50,18 +54,29 @@
       }
     }
     function send(data, to) { return sdk.rooms.send(data, to ? { to: to } : undefined).catch(function () {}); }
-    function begin(seed, round) {
+    function begin(seed, round, timeLeft) {
       r.seed = seed; r.round = round || 0; r.phase = 'countdown'; r.endedAt = 0;
       syncRoster();
       Object.keys(r.players).forEach(function (id) { var p = r.players[id]; p.score = 0; p.alive = true; p.done = p.left || !p.connected; });
-      call('onStart', { seed: seed });
+      call('onStart', timeLeft ? { seed: seed, timeLeft: timeLeft } : { seed: seed });
     }
+    /** Odaya (yeniden) giren oyuncu, süren bir tur varsa kalan süreyle aynı tura katılır. */
+    function currentMatch() { return (sdk.rooms.state || {}).match || r.match || null; }
+    function joinRunning(given) {
+      var m = given || (sdk.rooms.state || {}).match;
+      if (r.phase !== 'lobby' || !m || !m.round || m.round <= r.round) return false;
+      var left = Math.round((m.dur || RACE_SECONDS) - (Date.now() - (m.at || Date.now())) / 1000);
+      if (left < 8) return false;
+      begin(m.seed, m.round, left < (m.dur || RACE_SECONDS) - 3 ? left : 0);
+      return true;
+    }
+    function clearMatch() { r.match = null; if (sdk.rooms.isHost && sdk.rooms.setState) sdk.rooms.setState('match', null).catch(function () {}); }
     function checkDone() {
       if (r.phase !== 'racing' && r.phase !== 'waiting') return;
       var me = r.players[meId()];
       if (!me || !me.done) return;
       var all = Object.keys(r.players).every(function (id) { var p = r.players[id]; return p.done || p.left || !p.connected; });
-      if (all) { r.phase = 'finished'; call('onEnd', ranking()); }
+      if (all) { r.phase = 'finished'; clearMatch(); call('onEnd', ranking()); }
     }
     function ranking() {
       var myId = meId();
@@ -80,10 +95,7 @@
       if (!sdk.rooms.inRoom) return;
       syncRoster();
       var st = sdk.rooms.state || {};
-      if (r.phase === 'lobby' && st.match && st.match.round > r.round) {
-        begin(st.match.seed, st.match.round);
-        return;
-      }
+      if (st.match && joinRunning()) return;
       send({ t: 'hi', ship: r.myShip, name: r.myName, reply: false });
       checkDone();
       call('onLobby');
@@ -118,6 +130,7 @@
       r.offs.push(sdk.on('room-sync', function () { r.resync(); }));
       r.offs.push(sdk.on('net', function (d) { if (d && d.rejoined) r.resync(); }));
       r.offs.push(sdk.on('start', function () { if (sdk.rooms.isHost && r.phase === 'lobby') r.start(); }));
+      r.offs.push(sdk.on('state', function (e) { if (e && e.key === 'match') joinRunning(); }));
     };
     r.enterRoom = function (myName, myShip) {
       r.attach(myName, myShip);
@@ -125,13 +138,14 @@
       syncRoster();
       var me = info(r.me); if (myName) { me.name = myName; me.named = true; } me.ship = myShip;
       send({ t: 'hi', ship: myShip, name: myName });
-      call('onLobby');
+      if (!joinRunning()) call('onLobby');
     };
     r.start = function (seed) {
       if (!sdk.rooms.isHost) return false;
       var s = seed !== undefined ? seed : Math.floor(Math.random() * 1e9);
       var round = r.round + 1;
-      if (sdk.rooms.setState) sdk.rooms.setState('match', { seed: s, round: round, at: Date.now() }).catch(function () {});
+      r.match = { seed: s, round: round, at: Date.now(), dur: RACE_SECONDS };
+      if (sdk.rooms.setState) sdk.rooms.setState('match', r.match).catch(function () {});
       if (sdk.rooms.setProps) sdk.rooms.setProps({ started: true }).catch(function () {});
       send({ t: 'start', seed: s, round: round });
       begin(s, round);
@@ -153,12 +167,13 @@
     };
     /** Yerel oyun bitti ama rakipler sürüyorsa bir süre sonra sonucu yine de göster. */
     r.poll = function () {
-      if (r.phase === 'waiting' && Date.now() - r.endedAt > 12000) { r.phase = 'finished'; call('onEnd', ranking()); }
+      if (r.phase === 'waiting' && Date.now() - r.endedAt > 12000) { r.phase = 'finished'; clearMatch(); call('onEnd', ranking()); }
     };
     r.backToLobby = function () {
       r.phase = 'lobby';
       if (sdk.rooms.isHost) {
         send({ t: 'lobby' });
+        clearMatch();
         // Lobiye dönüldü: oda sitede yeniden "Bekliyor" görünsün
         if (sdk.rooms.setProps) sdk.rooms.setProps({ started: false }).catch(function () {});
       }

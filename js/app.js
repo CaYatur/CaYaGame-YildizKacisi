@@ -267,7 +267,7 @@
     if (app.race) return app.race;
     app.race = YK.Net.createRace(SDK, {
       onLobby: function () { if (app.screen === 'online' || app.screen === 'results') show(app.screen); },
-      onStart: function (d) { startRun({ mode: 'race', seed: d.seed }); },
+      onStart: function (d) { startRun({ mode: 'race', seed: d.seed, timeLimit: d.timeLeft }); },
       onUpdate: function () { updateRaceBar(); },
       onEnd: function (ranking) { raceEnded(ranking); },
       onLeave: function (name) { toast(t('online.playerLeft', { name: name })); },
@@ -312,7 +312,7 @@
       h('div', { class: 'roomcode' }, [h('small', { text: t('online.code') }), h('b', { text: SDK.rooms.code || '—' })]),
       h('ul', { class: 'roster' }, roster.map(function (p) {
         var meta = t('ship.' + p.ship + '.name') + (p.host ? ' · ' + t('online.host') : '') + (!p.connected ? ' · ' + t('online.disconnected') : '');
-        var rep = !p.me ? btn(t('online.report'), function () { r.report(p.id); }, 'report-btn', { 'aria-label': t('online.reportAria', { name: p.name }), 'data-report-id': p.id }) : null;
+        var rep = !p.me ? reportButton(p) : null;
         return h('li', { class: (p.me ? 'me' : '') + (!p.connected ? ' off' : '') }, [h('span', { class: 'dot', style: '--c:' + D.SHIPS[p.ship].color }), h('b', { text: p.name }), h('small', { class: 'muted', text: meta }), rep]);
       })),
       h('p', { class: 'muted small', text: activeCount < 2 ? t('online.waiting') : t('online.ready', { n: activeCount }) }),
@@ -322,6 +322,21 @@
       ]),
     ]);
   };
+  /** Bildir: ilk basış onay ister (4 sn), ikinci basış bildirir. Site, not verilmeyince nedeni oyuncuya sorar. */
+  function reportButton(p) {
+    var isArmed = function () { return app.reportArmed && app.reportArmed.id === p.id && app.reportArmed.until > Date.now(); };
+    return btn(isArmed() ? t('online.reportSure') : t('online.report'), function (e) {
+      var b = e && (e.currentTarget || e.target);
+      if (!isArmed()) {
+        app.reportArmed = { id: p.id, until: Date.now() + 4000 };
+        if (b) { b.textContent = t('online.reportSure'); b.classList.add('armed'); }
+        return;
+      }
+      app.reportArmed = null;
+      if (b) { b.textContent = t('online.report'); b.classList.remove('armed'); }
+      app.race.report(p.id).then(function (res) { toast(res === false ? t('online.reportFail') : t('online.reported', { name: p.name })); });
+    }, 'report-btn' + (isArmed() ? ' armed' : ''), { 'aria-label': t('online.reportAria', { name: p.name }), 'data-report-id': p.id });
+  }
   function updateRaceBar() {
     var bar = $('#racebar');
     if (!app.race || !app.world || app.world.mode !== 'race') { bar.classList.remove('show'); return; }
@@ -329,7 +344,7 @@
     var list = app.race.ghosts().concat([{ name: t('online.you'), score: me.score, me: true, alive: me.players[0].alive }]).sort(function (a, b) { return b.score - a.score; });
     bar.innerHTML = '';
     list.forEach(function (p, i) {
-      var rep = !p.me && p.id ? btn(t('online.report'), function () { app.race.report(p.id); }, 'report-btn', { 'aria-label': t('online.reportAria', { name: p.name }), 'data-report-id': p.id }) : null;
+      var rep = !p.me && p.id ? reportButton(p) : null;
       bar.appendChild(h('div', { class: (p.me ? 'me ' : '') + (p.alive === false ? 'out' : '') }, [h('span', { text: (i + 1) + '. ' + p.name + (p.connected === false ? ' (' + t('online.disconnected') + ')' : '') }), h('b', { text: num(p.score) }), rep]));
     });
     bar.classList.add('show');
@@ -478,7 +493,7 @@
     app.coopNext = null;
     var players = [{ ship: app.prog.ship, upgrades: app.prog.upgrades }];
     if (opts.coop && opts.mode !== 'race') players.push({ ship: opts.p2ship || 'serce', upgrades: app.prog.upgrades });
-    var w = Sim.createWorld({ mode: opts.mode, levelId: opts.levelId, seed: opts.seed, mutators: opts.mutators, players: players });
+    var w = Sim.createWorld({ mode: opts.mode, levelId: opts.levelId, seed: opts.seed, mutators: opts.mutators, players: players, timeLimit: opts.timeLimit });
     app.world = w; app.run = { opts: opts, bossTypes: [], sector: -1, dustChain: 0, dustT: 0, theme: null };
     app.paused = false; app.acc = 0;
     YK.Input.setOptions({ coop: players.length > 1, scale: YK.Render.field.s });
