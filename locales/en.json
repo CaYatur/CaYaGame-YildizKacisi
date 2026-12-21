@@ -243,10 +243,7 @@
     "playerLeft": "{name} left the room",
     "reconnected": "{name} reconnected",
     "hostChanged": "{name} is now the host",
-    "closed": "Room was closed",
-    "reportSure": "Sure? Report",
-    "reported": "{name} reported",
-    "reportFail": "Report not sent"
+    "closed": "Room was closed"
   },
   "boards": {
     "local": "Outside the site only your own record is kept.",
