@@ -5,29 +5,22 @@
   },
   "ui": {
     "back": "Back",
-    "dust": "Stardust",
-    "pilot": "Pilot: {name}",
     "guest": "Guest pilot",
     "signIn": "Sign in",
     "loading": "Loading…",
-    "pilotFallback": "Pilot"
+    "pilotFallback": "Pilot",
+    "dustN": "{n} dust"
   },
   "menu": {
     "campaign": "Campaign",
     "campaignSub": "{stars}/{max} stars",
     "endless": "Endless run",
-    "endlessSub": "The wave never stops",
     "best": "Best: {score}",
     "daily": "Daily challenge",
-    "dailySub": "Today's rules, one seed",
     "bossrush": "Boss rush",
-    "bossrushSub": "Five bosses back to back, against the clock",
     "bestTime": "Best time: {time}",
     "bossrushLocked": "Beat a boss in the campaign first",
-    "multi": "Multiplayer",
-    "multiSub": "Co-op on one device or an online race",
     "hangar": "Hangar",
-    "hangarSub": "Ships and upgrades",
     "howto": "How to play",
     "boards": "Leaderboards",
     "achievements": "Achievements",
@@ -64,11 +57,10 @@
     "desc": "Cross {dist} units without getting caught by the wave.",
     "stars": "Stars",
     "best": "Best",
-    "target": "Target",
     "goal1": "Finish the level",
     "goal2": "Reach {score} points",
     "goal3": "Finish without hull damage (shield hits are fine)",
-    "ship": "Ship: {ship}",
+    "ship": "Ship: {ship}, change",
     "coop": "Add a second player on this device",
     "p2ship": "Player 2 ship",
     "start": "Launch"
@@ -113,7 +105,7 @@
     "selected": "Selected",
     "select": "Select",
     "lockedUntil": "Unlocks at {sector}",
-    "buy": "Buy for ✦ {cost}",
+    "buy": "Buy for {cost} dust",
     "noDust": "Not enough stardust",
     "stat": {
       "hull": "Hull",
@@ -199,9 +191,7 @@
   },
   "multi": {
     "coop": "Co-op on one device",
-    "coopSub": "Two ships, one screen, shared score",
-    "online": "Online race",
-    "onlineSub": "2-4 pilots, same seed, 3 minutes"
+    "online": "Online race"
   },
   "coop": {
     "intro": "You both flee the same wave. If one of you goes down, they return after 8 seconds; if both do, the run ends. Each connected gamepad drives one player.",

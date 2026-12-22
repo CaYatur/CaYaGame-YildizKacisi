@@ -41,7 +41,7 @@ test('başlangıç: SDK tek başına kipte açılır, Türkçe başlık ekranı 
 });
 
 test('bütün menü ekranları hatasız çizilir', () => {
-  const screens = [['campaign'], ['level', { id: '1-1' }], ['level', { id: '1-5' }], ['hangar'], ['daily'], ['multi'], ['coop'], ['online'], ['boards'], ['boards', { board: 'bossrush' }], ['achievements'], ['howto'], ['settings'], ['title']];
+  const screens = [['campaign'], ['level', { id: '1-1' }], ['level', { id: '1-5' }], ['hangar'], ['daily'], ['coop'], ['online'], ['boards'], ['boards', { board: 'bossrush' }], ['achievements'], ['howto'], ['settings'], ['title']];
   for (const [s, d] of screens) {
     YK.App.show(s, d);
     assert.equal(YK.App._app.screen, s);
@@ -56,7 +56,7 @@ test('hangar: yükseltme ve gemi alımı', () => {
   const app = YK.App._app;
   app.prog.dust = 100000;
   YK.App.show('hangar');
-  const buy = buttons().find((b) => /^✦/.test(b.textContent) && !b.disabled);
+  const buy = buttons().find((b) => /toz$/.test(b.textContent) && !b.disabled);
   buy.click();
   assert.equal(Object.values(app.prog.upgrades).reduce((a, b) => a + b, 0), 1);
   assert.ok(app.prog.dust < 100000);

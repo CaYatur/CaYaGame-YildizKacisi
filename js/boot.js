@@ -19,6 +19,6 @@
     .then(function () { window.YK.App.start(); })
     .catch(function (e) {
       var ui = document.getElementById('ui');
-      if (ui) ui.innerHTML = '<div class="panel narrow"><h2>Yıldız Kaçışı</h2><p>Oyun yüklenemedi. Sayfayı yenileyin. / The game failed to load. Please reload.</p><p class="muted small">' + String(e && e.message || e).replace(/[<>&]/g, '') + '</p></div>';
+      if (ui) ui.innerHTML = '<div class="panel narrow"><h2>Yıldız Kaçışı</h2><p>Oyun yüklenemedi. Sayfayı yenileyin. / The game failed to load. Please reload.</p><p class="muted">' + String(e && e.message || e).replace(/[<>&]/g, '') + '</p></div>';
     });
 })();

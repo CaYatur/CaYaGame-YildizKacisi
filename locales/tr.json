@@ -5,29 +5,22 @@
   },
   "ui": {
     "back": "Geri",
-    "dust": "Yıldız tozu",
-    "pilot": "Pilot: {name}",
     "guest": "Misafir pilot",
     "signIn": "Giriş yap",
     "loading": "Yükleniyor…",
-    "pilotFallback": "Pilot"
+    "pilotFallback": "Pilot",
+    "dustN": "{n} toz"
   },
   "menu": {
     "campaign": "Kampanya",
     "campaignSub": "{stars}/{max} yıldız",
     "endless": "Sonsuz kaçış",
-    "endlessSub": "Dalga hiç durmaz",
     "best": "En iyi: {score}",
     "daily": "Günlük görev",
-    "dailySub": "Bugünün kuralları, tek tohum",
     "bossrush": "Boss koşusu",
-    "bossrushSub": "Beş boss art arda, süreye karşı",
     "bestTime": "En iyi süre: {time}",
     "bossrushLocked": "Önce kampanyada bir boss yen",
-    "multi": "Çok oyunculu",
-    "multiSub": "Aynı cihazda ortak ya da çevrimiçi yarış",
     "hangar": "Hangar",
-    "hangarSub": "Gemiler ve yükseltmeler",
     "howto": "Nasıl oynanır",
     "boards": "Skor tabloları",
     "achievements": "Başarımlar",
@@ -64,11 +57,10 @@
     "desc": "{dist} birimlik yolu dalgaya yakalanmadan geç.",
     "stars": "Yıldız",
     "best": "En iyi",
-    "target": "Hedef",
     "goal1": "Seviyeyi bitir",
     "goal2": "{score} puana ulaş",
     "goal3": "Gövdeye hasar almadan bitir (kalkan sayılmaz)",
-    "ship": "Gemi: {ship}",
+    "ship": "Gemi: {ship}, değiştir",
     "coop": "İkinci oyuncu aynı cihazda katılsın",
     "p2ship": "2. oyuncunun gemisi",
     "start": "Kalkış"
@@ -113,7 +105,7 @@
     "selected": "Seçili",
     "select": "Seç",
     "lockedUntil": "{sector} sektörüne ulaşınca açılır",
-    "buy": "✦ {cost} ile al",
+    "buy": "{cost} tozla al",
     "noDust": "Yeterli yıldız tozu yok",
     "stat": {
       "hull": "Gövde",
@@ -199,9 +191,7 @@
   },
   "multi": {
     "coop": "Aynı cihazda ortak oyun",
-    "coopSub": "İki gemi, tek ekran, ortak skor",
-    "online": "Çevrimiçi yarış",
-    "onlineSub": "2-4 pilot, aynı tohum, 3 dakika"
+    "online": "Çevrimiçi yarış"
   },
   "coop": {
     "intro": "İkiniz de aynı dalgadan kaçarsınız. Biri düşerse 8 saniye sonra geri gelir; ikiniz de düşerseniz oyun biter. Oyun kolu takılıysa her kol bir oyuncuya bağlanır.",
